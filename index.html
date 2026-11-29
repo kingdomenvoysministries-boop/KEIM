@@ -217,8 +217,9 @@
                 </div>
             </div>
 
-            <div id="followup-header-actions" class="flex items-center gap-2 shrink-0">
+            <div class="flex items-center gap-2 shrink-0">
                 <button type="button" id="chat-fab" onclick="switchPrimaryView('special-access')" class="hidden relative shrink-0 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-full shadow-sm flex items-center gap-1 transition" aria-label="Chat"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Chat<span id="chat-fab-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[1.1rem] h-[1.1rem] px-1 rounded-full bg-red-600 text-white text-[10px] font-black flex items-center justify-center border-2 border-white"></span></button>
+            <div id="followup-header-actions" class="flex items-center gap-2 shrink-0">
                 <button onclick="openAddMemberModal()" class="admin-only hidden bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs font-bold px-3 py-2 rounded-xl flex items-center gap-1.5 transition shadow-sm">
                     <i data-lucide="user-plus" class="w-4 h-4"></i>
                     <span class="hidden sm:inline">Add Person</span>
@@ -235,6 +236,7 @@
                     <i data-lucide="log-out" class="w-4 h-4"></i>
                     <span class="hidden sm:inline">Sign out</span>
                 </button>
+            </div>
             </div>
         </div>
 
@@ -649,7 +651,8 @@
                         <p class="text-[11px] text-slate-500">Optional. Use this when you only have the head count. It is used for the graphs and reports for the service date chosen above. Uploading a file or ticking names still works as before, and it is what zones and absences are based on.</p>
                     </div>
                     <p id="attendance-upload-status" class="text-xs font-semibold text-slate-700"></p>
-                    <div class="flex justify-end">
+                    <div class="flex justify-end flex-wrap gap-2">
+                        <button type="button" onclick="cleanContactNumbers()" class="admin-only hidden text-[11px] font-bold text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-300 px-3 py-2 rounded-xl transition" title="Remove extra digits after the phone number (e.g. a stray 22 or 6)">Clean contacts</button>
                         <button type="button" onclick="deleteServiceAttendance()" class="text-[11px] font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-3 py-2 rounded-xl transition">Delete attendance for this service</button>
                     </div>
                     <div id="attendance-admin-summary" class="text-xs font-semibold text-slate-600"></div>
@@ -2395,7 +2398,7 @@
                     if (!t) return;
                     let y = bar.y - 5;
                     // change since the previous service sits just above the bar, smaller: green arrow up, red arrow down
-                    const dfs = Math.max(8, fs - 4);
+                    const dfs = Math.max(9, fs - 2);
                     if (t.delta !== null && t.delta !== undefined) {
                         const up = t.delta > 0, down = t.delta < 0;
                         ctx.font = `700 ${dfs}px Inter, sans-serif`;
@@ -2549,7 +2552,7 @@
                     <div class="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3">
                         <div class="min-w-0">
                             <p class="text-xs font-extrabold text-slate-900">${escapeHtml(formatReportDate(t.service.service_date))}</p>
-                            <p class="text-[10px] font-semibold ${c.kind === 'same' ? c.cls : 'text-slate-800'}">${deltaTextHTML(c)}</p>
+                            <p class="text-xs font-semibold ${c.kind === 'same' ? c.cls : 'text-slate-800'}">${deltaTextHTML(c)}</p>
                         </div>
                         <div class="shrink-0 text-right">
                             <p class="text-lg font-black text-slate-900 leading-none">${t.total}</p>
@@ -2571,7 +2574,7 @@
                         <div class="min-w-0">
                             <p class="text-[10px] font-black uppercase tracking-wider text-slate-500">${title}</p>
                             <p class="text-xs font-bold text-slate-700 mt-0.5">${escapeHtml(formatReportDate(t.service.service_date))}</p>
-                            <p class="text-[10px] font-bold mt-1 ${c.kind === 'same' ? c.cls : 'text-slate-800'}">${deltaTextHTML(c)}</p>
+                            <p class="text-xs font-bold mt-1 ${c.kind === 'same' ? c.cls : 'text-slate-800'}">${deltaTextHTML(c)}</p>
                         </div>
                         <p class="text-3xl font-black text-slate-900 shrink-0">${t.total}</p>
                     </div>`;
@@ -6888,6 +6891,37 @@ function renderAccessPage() {
             return att * 10 + (String(m.phone || '').replace(/\D/g, '').length >= 9 ? 5 : 0) + (m.location ? 1 : 0) + (m.dob ? 1 : 0) + (m.member_category === 'MEMBER' ? 1 : 0);
         }
         let dupGroupsState = [];
+        // Clean contacts: a phone number should be 10 digits (07xxxxxxxx) or 12 digits with the country code (254xxxxxxxxx).
+        // If 1 to 3 extra digits are stuck on the end (like a stray 22 or 6), they are removed. Anything else is left alone.
+        function kemCleanPhone(p) {
+            const raw = String(p || '').trim();
+            if (!raw || raw === 'No Phone') return null;
+            const digits = raw.replace(/\D/g, '');
+            let out = null;
+            if (digits[0] === '0' && digits.length > 10 && digits.length <= 13) out = digits.slice(0, 10);
+            else if (digits.startsWith('254') && digits.length > 12 && digits.length <= 15) out = (raw.startsWith('+') ? '+' : '') + digits.slice(0, 12);
+            return out && out !== raw ? out : null;
+        }
+        async function cleanContactNumbers() {
+            const seen = new Set(), all = [];
+            [members, membersFull].forEach(list => (list || []).forEach(m => { if (m && !seen.has(m)) { seen.add(m); all.push(m); } }));
+            const changes = [];
+            all.forEach(m => { const c = kemCleanPhone(m.phone); if (c) changes.push({ m, from: m.phone, to: c }); });
+            const tooLong = all.filter(m => { const d = String(m.phone || '').replace(/\D/g, ''); return !kemCleanPhone(m.phone) && d.length > 13; }).length;
+            if (!changes.length) { showToast(tooLong ? `No simple fixes found. ${tooLong} number${tooLong === 1 ? ' is' : 's are'} much longer and need checking by hand.` : 'All contacts are already clean.'); return; }
+            const sample = changes.slice(0, 5).map(c => `${c.m.name}: ${c.from}  ->  ${c.to}`).join('\n');
+            if (!confirm(`Clean ${changes.length} contact number${changes.length === 1 ? '' : 's'}?\n\n${sample}${changes.length > 5 ? '\n...' : ''}\n\nOnly the extra digits at the end are removed.`)) return;
+            const done = new Set();
+            for (const c of changes) {
+                c.m.phone = c.to;
+                const key = String(c.m.id);
+                if (done.has(key)) continue;
+                done.add(key);
+                await persistMemberToCloud(c.m);
+            }
+            showToast(`${changes.length} contact${changes.length === 1 ? '' : 's'} cleaned`);
+            renderAll();
+        }
         function openDuplicateChecker() {
             if (!isAdmin) { showToast('Only the admin can do this.'); return; }
             let wrap = document.getElementById('dup-modal');
@@ -9309,6 +9343,112 @@ function renderAccessPage() {
         };
         refresh();
     })();
+</script>
+<style id="kem-calendar-css">
+.kemcal-back{position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+.kemcal{background:#fff;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.3);width:100%;max-width:340px;padding:14px;font-family:Inter,system-ui,sans-serif;color:#0f172a}
+.kemcal-head{display:flex;align-items:center;gap:6px;margin-bottom:10px}
+.kemcal-head select{flex:1;min-width:0;padding:8px 6px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;font-size:13px;font-weight:700;color:#0f172a}
+.kemcal-nav{width:36px;height:36px;border:1px solid #e2e8f0;border-radius:10px;background:#fff;font-size:18px;font-weight:800;color:#334155;cursor:pointer;flex:none}
+.kemcal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.kemcal-dow{font-size:10px;font-weight:800;color:#94a3b8;text-transform:uppercase;padding:4px 0}
+.kemcal-day{height:38px;border:0;border-radius:10px;background:transparent;font-size:13px;font-weight:600;color:#1e293b;cursor:pointer}
+.kemcal-day:hover{background:#eef2ff}
+.kemcal-day.kemcal-today{box-shadow:inset 0 0 0 2px #a5b4fc}
+.kemcal-day.kemcal-sel{background:#4f46e5;color:#fff;font-weight:800}
+.kemcal-foot{display:flex;justify-content:space-between;gap:8px;margin-top:10px}
+.kemcal-foot button{flex:1;padding:9px 0;border-radius:10px;border:1px solid #e2e8f0;background:#f8fafc;font-size:12px;font-weight:700;color:#334155;cursor:pointer}
+.kemcal-foot .kemcal-ok{background:#4f46e5;border-color:#4f46e5;color:#fff}
+</style>
+<script id="kem-calendar-js">
+(function () {
+    var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    var DOW = ['Su','Mo','Tu','We','Th','Fr','Sa'];
+    var back = null, current = null;
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    function iso(y, m, d) { return y + '-' + pad(m + 1) + '-' + pad(d); }
+    function parse(v) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(v || '')); return m ? { y: +m[1], m: +m[2] - 1, d: +m[3] } : null; }
+    function close() { if (back) { back.remove(); back = null; current = null; } }
+    function pick(el, value) {
+        el.value = value;
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+        el.dispatchEvent(new Event('change', { bubbles: true }));
+        close();
+    }
+    function open(el) {
+        if (current === el) return;
+        close();
+        current = el;
+        var now = new Date();
+        var today = { y: now.getFullYear(), m: now.getMonth(), d: now.getDate() };
+        var sel = parse(el.value);
+        var view = { y: (sel || today).y, m: (sel || today).m };
+        back = document.createElement('div');
+        back.className = 'kemcal-back';
+        back.addEventListener('mousedown', function (e) { if (e.target === back) close(); });
+        function draw() {
+            var minY = Math.min(today.y - 100, view.y), maxY = Math.max(today.y + 10, view.y);
+            var yOpts = '';
+            for (var y = maxY; y >= minY; y--) yOpts += '<option value="' + y + '"' + (y === view.y ? ' selected' : '') + '>' + y + '</option>';
+            var mOpts = MONTHS.map(function (n, i) { return '<option value="' + i + '"' + (i === view.m ? ' selected' : '') + '>' + n + '</option>'; }).join('');
+            var first = new Date(view.y, view.m, 1).getDay();
+            var days = new Date(view.y, view.m + 1, 0).getDate();
+            var cells = DOW.map(function (d) { return '<div class="kemcal-dow">' + d + '</div>'; }).join('');
+            for (var i = 0; i < first; i++) cells += '<div></div>';
+            for (var d = 1; d <= days; d++) {
+                var cls = 'kemcal-day';
+                if (today.y === view.y && today.m === view.m && today.d === d) cls += ' kemcal-today';
+                if (sel && sel.y === view.y && sel.m === view.m && sel.d === d) cls += ' kemcal-sel';
+                cells += '<button type="button" class="' + cls + '" data-d="' + d + '">' + d + '</button>';
+            }
+            back.innerHTML = '<div class="kemcal" role="dialog" aria-label="Choose a date">' +
+                '<div class="kemcal-head"><button type="button" class="kemcal-nav" data-nav="-1" aria-label="Previous month">&#8249;</button>' +
+                '<select data-sel="m" aria-label="Month">' + mOpts + '</select><select data-sel="y" aria-label="Year">' + yOpts + '</select>' +
+                '<button type="button" class="kemcal-nav" data-nav="1" aria-label="Next month">&#8250;</button></div>' +
+                '<div class="kemcal-grid">' + cells + '</div>' +
+                '<div class="kemcal-foot"><button type="button" data-act="clear">Clear</button><button type="button" data-act="today">Today</button><button type="button" class="kemcal-ok" data-act="close">Close</button></div></div>';
+        }
+        back.addEventListener('click', function (e) {
+            var t = e.target.closest('button'); if (!t) return;
+            if (t.dataset.d) return pick(el, iso(view.y, view.m, +t.dataset.d));
+            if (t.dataset.nav) { view.m += +t.dataset.nav; if (view.m < 0) { view.m = 11; view.y--; } if (view.m > 11) { view.m = 0; view.y++; } return draw(); }
+            if (t.dataset.act === 'today') return pick(el, iso(today.y, today.m, today.d));
+            if (t.dataset.act === 'clear') return pick(el, '');
+            if (t.dataset.act === 'close') return close();
+        });
+        back.addEventListener('change', function (e) {
+            var t = e.target;
+            if (t.dataset.sel === 'm') view.m = +t.value;
+            if (t.dataset.sel === 'y') view.y = +t.value;
+            draw();
+        });
+        draw();
+        document.body.appendChild(back);
+    }
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    function upgrade(el) {
+        if (el.dataset.kemCal) return;
+        el.dataset.kemCal = '1';
+        el.type = 'text';
+        el.setAttribute('inputmode', 'none');
+        el.setAttribute('autocomplete', 'off');
+        if (!el.getAttribute('placeholder')) el.setAttribute('placeholder', 'Select date');
+        el.style.cursor = 'pointer';
+        el.addEventListener('focus', function () { open(el); });
+        el.addEventListener('click', function () { open(el); });
+        el.addEventListener('keydown', function (e) { if (e.key === 'Tab' || e.key === 'Escape') return; e.preventDefault(); if (e.key === 'Enter' || e.key === ' ') open(el); });
+        el.addEventListener('paste', function (e) { e.preventDefault(); });
+    }
+    function scan(root) {
+        if (root.nodeType !== 1) return;
+        if (root.matches && root.matches('input[type="date"]')) upgrade(root);
+        if (root.querySelectorAll) root.querySelectorAll('input[type="date"]').forEach(upgrade);
+    }
+    scan(document.body);
+    new MutationObserver(function (list) {
+        list.forEach(function (r) { r.addedNodes.forEach(scan); });
+    }).observe(document.body, { childList: true, subtree: true });
+})();
 </script>
 </body>
 </html>
