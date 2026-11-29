@@ -5316,37 +5316,71 @@ html[data-preview="1"] #app-navigation{top:calc(4rem + 36px)}
             if (!document.getElementById('reg-att-q')) {
                 const cats = regAllowedCats();
                 const defs = {
-                    MEMBER: ['Register a new member', 'Someone joining the church as a member', 'bg-indigo-600 hover:bg-indigo-700'],
-                    FIRST_TIMER: ['Register a first timer', 'A visitor who has come for the first time', 'bg-sky-600 hover:bg-sky-700'],
-                    NEW_CONVERT: ['Register a new convert', 'Someone who has just given their life to Christ', 'bg-purple-600 hover:bg-purple-700']
+                    MEMBER: ['+ New member', 'reg-btn-member'],
+                    FIRST_TIMER: ['+ First timer', 'reg-btn-ft'],
+                    NEW_CONVERT: ['+ New convert', 'reg-btn-nc']
                 };
-                const buttons = cats.map(c => `<button type="button" onclick="openAddMemberModal('${c}')" class="w-full text-left ${defs[c][2]} text-white rounded-2xl px-5 py-4 shadow-md"><span class="block text-base font-black">${defs[c][0]}</span><span class="block text-xs font-medium opacity-90 mt-0.5">${defs[c][1]}</span></button>`).join('');
-                box.innerHTML = `<div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
-                    <h2 class="text-lg font-black text-slate-900">Mark attendance</h2>
-                    <p class="text-xs text-slate-500">Type the first 3 letters of the name, then tick the person. If the name does not appear, add them as a first timer.</p>
-                    <label class="block text-[11px] font-bold text-slate-600">Service date</label>
-                    <input id="reg-att-date" type="date" onchange="regPickDate(this.value)" class="w-full px-3 py-2.5 text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl" />
-                    <p id="reg-att-date-note" class="text-[11px] font-bold text-slate-500"></p>
-                    <input id="reg-att-q" type="search" autocomplete="off" oninput="regAttQuery=this.value;regRenderResults()" placeholder="Type a name (3 letters)..." class="w-full px-4 py-3 text-sm font-semibold bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-                    <div class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-3 space-y-2">
-                        <p class="text-xs font-extrabold text-slate-800">Total number attended (no names needed)</p>
+                const buttons = cats.map(c => `<button type="button" onclick="openAddMemberModal('${c}')" class="reg-btn ${defs[c][1]}">${defs[c][0]}</button>`).join('');
+                box.innerHTML = `<style>
+                    #registration-body{--mar:#7a1f2b;--mar-d:#5e1620;--gold:#c9a227;--gold-d:#a67c00;--gold-l:#fbf3d9;--gold-b:#e8d28a}
+                    #registration-body .reg-card{background:#fff;border:1px solid var(--gold-b);border-radius:16px;padding:10px 12px}
+                    #registration-body .reg-stat{border-radius:14px;padding:8px 12px;border:1px solid var(--gold-b);background:var(--gold-l);min-width:0}
+                    #registration-body .reg-stat.is-new{background:var(--mar);border-color:var(--mar);color:#fff}
+                    #registration-body .reg-stat .n{font-size:26px;line-height:1;font-weight:900;color:var(--mar)}
+                    #registration-body .reg-stat.is-new .n{color:#f3e3a8}
+                    #registration-body .reg-stat .l{font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--gold-d)}
+                    #registration-body .reg-stat.is-new .l{color:#f3e3a8}
+                    #registration-body .reg-stat .s{font-size:10px;font-weight:600;color:#7a5c0a;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+                    #registration-body .reg-stat.is-new .s{color:#fbe9b0}
+                    #registration-body .reg-btn{flex:1 1 0;min-width:0;border-radius:12px;padding:10px 6px;font-size:12px;font-weight:800;text-align:center;border:2px solid var(--mar);cursor:pointer}
+                    #registration-body .reg-btn-member{background:var(--mar);color:#fff}
+                    #registration-body .reg-btn-member:hover{background:var(--mar-d)}
+                    #registration-body .reg-btn-ft{background:var(--gold);border-color:var(--gold);color:#fff}
+                    #registration-body .reg-btn-ft:hover{background:var(--gold-d);border-color:var(--gold-d)}
+                    #registration-body .reg-btn-nc{background:var(--gold-l);color:var(--mar)}
+                    #registration-body .reg-btn-nc:hover{background:#f3e3a8}
+                    #registration-body input:focus{outline:none !important;box-shadow:0 0 0 2px var(--gold) !important;border-color:var(--gold) !important}
+                    #registration-body input[type=checkbox]{accent-color:var(--mar)}
+                    #registration-body .border-emerald-300{border-color:var(--gold) !important}
+                    #registration-body .bg-emerald-50{background-color:var(--gold-l) !important}
+                    #registration-body .border-emerald-200{border-color:var(--gold-b) !important}
+                    #registration-body .bg-emerald-50\\/60{background-color:var(--gold-l) !important}
+                    #registration-body .bg-emerald-600{background-color:var(--mar) !important}
+                    #registration-body .bg-emerald-600:hover{background-color:var(--mar-d) !important}
+                    #registration-body .bg-sky-600{background-color:var(--mar) !important}
+                    #registration-body .bg-sky-600:hover{background-color:var(--mar-d) !important}
+                    #registration-body .text-emerald-700{color:var(--mar) !important}
+                    #registration-body .text-rose-600{color:#b91c1c !important}
+                </style>
+                <div class="grid grid-cols-2 gap-2">
+                    <div id="reg-stat-att-box" class="reg-stat"><div class="l">Attended</div><div class="n" id="reg-stat-att">0</div><div class="s" id="reg-stat-att-sub">marked present</div></div>
+                    <div class="reg-stat is-new"><div class="l">Registered new</div><div class="n" id="reg-stat-new">0</div><div class="s" id="reg-stat-new-sub">none yet</div></div>
+                </div>
+                <div class="reg-card space-y-2">
+                    <h2 class="text-sm font-black" style="color:#7a1f2b">Registration</h2>
+                    <div class="flex gap-2">${buttons || '<p class="text-xs text-slate-500">You have not been given anything to register yet. Ask the admin.</p>'}</div>
+                </div>
+                <div class="reg-card space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <h2 class="text-sm font-black whitespace-nowrap" style="color:#7a1f2b">Mark attendance</h2>
+                        <input id="reg-att-date" type="date" onchange="regPickDate(this.value)" class="w-36 px-2.5 py-1.5 text-xs font-bold bg-slate-50 border border-slate-200 rounded-lg" />
+                    </div>
+                    <p id="reg-att-date-note" class="text-[11px] font-bold text-slate-500 -mt-1"></p>
+                    <input id="reg-att-q" type="search" autocomplete="off" oninput="regAttQuery=this.value;regRenderResults()" placeholder="Type a name (3 letters)..." class="w-full px-3 py-2.5 text-sm font-semibold bg-slate-50 border border-slate-300 rounded-xl" />
+                    <p id="reg-att-count" class="hidden"></p>
+                    <div id="reg-att-results" class="space-y-1"></div>
+                    <div class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-2 space-y-1">
+                        <p class="text-[11px] font-extrabold text-slate-800">Total number attended (no names needed)</p>
                         <div class="flex items-center gap-2">
-                            <input id="reg-total-input" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 250" onkeydown="if(event.key==='Enter'){event.preventDefault();regSaveTotal();}" class="min-w-0 flex-1 px-3 py-2.5 text-sm font-semibold bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-                            <button type="button" onclick="regSaveTotal()" class="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-3 rounded-xl">Save total</button>
+                            <input id="reg-total-input" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 250" onkeydown="if(event.key==='Enter'){event.preventDefault();regSaveTotal();}" class="min-w-0 flex-1 px-3 py-2 text-sm font-semibold bg-white border border-slate-300 rounded-lg" />
+                            <button type="button" onclick="regSaveTotal()" class="shrink-0 bg-emerald-600 text-white text-xs font-bold px-4 py-2.5 rounded-lg">Save total</button>
                         </div>
                         <p id="reg-total-status" class="text-[11px] font-semibold text-slate-600"></p>
                     </div>
-                    <p id="reg-att-count" class="text-xs font-bold text-slate-600"></p>
-                    <div id="reg-att-results" class="space-y-1.5"></div>
                 </div>
-                <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-3">
-                    <h2 class="text-lg font-black text-slate-900">Registration</h2>
-                    <p class="text-xs text-slate-500">Tap a button below to register someone who has come in.</p>
-                    ${buttons || '<p class="text-sm text-slate-500">You have not been given anything to register yet. Ask the admin.</p>'}
-                </div>
-                <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-2">
-                    <h3 id="reg-done-title" class="text-sm font-extrabold text-slate-900"></h3>
-                    <div id="reg-done-list" class="space-y-2"></div>
+                <div class="reg-card space-y-1.5">
+                    <h3 id="reg-done-title" class="text-xs font-extrabold" style="color:#7a1f2b"></h3>
+                    <div id="reg-done-list" class="space-y-1"></div>
                 </div>`;
             }
             { const q = document.getElementById('reg-att-q'), ac = q && q.closest('.bg-white'), on = regAttOn();
@@ -5357,10 +5391,26 @@ html[data-preview="1"] #app-navigation{top:calc(4rem + 36px)}
             const di = document.getElementById('reg-att-date');
             if (di && document.activeElement !== di && !regAttDate) di.value = svc ? svc.service_date : '';
             regUpdateDateNote();
-            const done = regSessionAdded.map(r => `<div class="flex items-center justify-between border border-slate-200 rounded-xl px-3 py-2 text-xs"><span class="font-bold text-slate-800">${escapeHtml(r.name)}</span><span class="text-slate-500">${escapeHtml(r.label)} &middot; ${escapeHtml(r.time)}</span></div>`).join('');
+            const done = regSessionAdded.map(r => `<div class="flex items-center justify-between border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs"><span class="font-bold text-slate-800">${escapeHtml(r.name)}</span><span class="text-slate-500">${escapeHtml(r.label)} &middot; ${escapeHtml(r.time)}</span></div>`).join('');
             const dt = document.getElementById('reg-done-title'); if (dt) dt.textContent = `Registered by you in this session (${regSessionAdded.length})`;
             const dl = document.getElementById('reg-done-list'); if (dl) dl.innerHTML = done || '<p class="text-xs text-slate-400">No one yet.</p>';
             regRenderResults();
+        }
+        function regUpdateStats() {
+            const svc = regCurrentService();
+            const present = svc ? members.filter(m => m.attendance && attendanceIsPresent(m.attendance[svc.id])).length : 0;
+            const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+            set('reg-stat-att', present);
+            set('reg-stat-att-sub', svc ? `${svc.day_of_week || 'Service'} \u2022 ${svc.service_date}` : 'no service date');
+            const c = { Member: 0, 'First timer': 0, 'New convert': 0 };
+            regSessionAdded.forEach(r => { if (c[r.label] !== undefined) c[r.label]++; });
+            set('reg-stat-new', regSessionAdded.length);
+            const parts = [];
+            if (c.Member) parts.push(c.Member + (c.Member === 1 ? ' member' : ' members'));
+            if (c['First timer']) parts.push(c['First timer'] + (c['First timer'] === 1 ? ' first timer' : ' first timers'));
+            if (c['New convert']) parts.push(c['New convert'] + (c['New convert'] === 1 ? ' convert' : ' converts'));
+            set('reg-stat-new-sub', parts.length ? parts.join(' \u2022 ') : 'none yet');
+            const ab = document.getElementById('reg-stat-att-box'); if (ab) ab.style.display = regAttOn() ? '' : 'none';
         }
         function regSyncTotalBox(svc) {
             const ti = document.getElementById('reg-total-input');
@@ -5384,6 +5434,7 @@ html[data-preview="1"] #app-navigation{top:calc(4rem + 36px)}
         }
         function regRenderResults() {
             const out = document.getElementById('reg-att-results'); if (!out) return;
+            regUpdateStats();
             const svc = regCurrentService();
             const cnt = document.getElementById('reg-att-count');
             if (!svc) { out.innerHTML = '<p class="text-xs text-slate-400">No service date is available yet. Ask the admin to add one.</p>'; if (cnt) cnt.textContent = ''; return; }
@@ -5405,12 +5456,12 @@ html[data-preview="1"] #app-navigation{top:calc(4rem + 36px)}
                 return an - bn || String(a.name).localeCompare(String(b.name));
             });
             const addCat = regAddCategory();
-            const addBtn = addCat ? `<button type="button" onclick="regAddFirstTimer()" class="w-full bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold px-4 py-3 rounded-xl">Name not here? Add &ldquo;${escapeHtml(String(regAttQuery).trim())}&rdquo; as a first timer</button>` : '';
+            const addBtn = addCat ? `<button type="button" onclick="regAddFirstTimer()" class="w-full bg-sky-600 text-white text-xs font-bold px-4 py-2.5 rounded-lg">Name not here? Add &ldquo;${escapeHtml(String(regAttQuery).trim())}&rdquo; as a first timer</button>` : '';
             out.innerHTML = found.map(m => {
                 const on = m.attendance && attendanceIsPresent(m.attendance[svc.id]);
-                return `<label class="flex items-center justify-between gap-3 rounded-xl border ${on ? 'border-emerald-300 bg-emerald-50' : 'border-slate-200 bg-white'} p-3 cursor-pointer">
+                return `<label class="flex items-center justify-between gap-3 rounded-lg border ${on ? 'border-emerald-300 bg-emerald-50' : 'border-slate-200 bg-white'} px-3 py-2 cursor-pointer">
                     <span class="min-w-0"><span class="block truncate text-sm font-extrabold text-slate-900">${escapeHtml(m.name)}</span><span class="block truncate text-[11px] text-slate-500">${escapeHtml(m.phone || 'No phone listed')}${m.location ? ' \u2022 ' + escapeHtml(m.location) : ''}</span></span>
-                    <input type="checkbox" ${on ? 'checked' : ''} onchange="regToggle('${escapeHtml(String(m.id))}', this.checked, this)" class="h-6 w-6 shrink-0 rounded border-slate-300 text-emerald-600" />
+                    <input type="checkbox" ${on ? 'checked' : ''} onchange="regToggle('${escapeHtml(String(m.id))}', this.checked, this)" class="h-5 w-5 shrink-0 rounded border-slate-300" />
                 </label>`;
             }).join('') + (found.length ? '' : '<p class="text-xs font-semibold text-slate-500">No one found with that name.</p>') + addBtn;
         }
@@ -5428,6 +5479,7 @@ html[data-preview="1"] #app-navigation{top:calc(4rem + 36px)}
             }
             const cnt = document.getElementById('reg-att-count');
             if (cnt) cnt.textContent = `${members.filter(x => x.attendance && attendanceIsPresent(x.attendance[svc.id])).length} marked present for ${svc.day_of_week || 'service'} ${svc.service_date}`;
+            regUpdateStats();
             persistMemberToCloud(m);   // saved in the background, syncs to every device
             try { autoPromoteRegulars(); } catch (e) {}   // 3 Sundays in a row: first timer / new convert becomes a member automatically
         }
