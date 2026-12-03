@@ -261,6 +261,7 @@ html[data-preview="1"] #app-navigation{top:calc(4rem + 36px)}
             <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 flex items-center gap-1.5 sm:gap-2">
                 <button type="button" onclick="switchPrimaryView('people-follow-up')" data-primary-tab="people-follow-up" class="primary-nav-tab flex-1 min-w-0 whitespace-nowrap text-center px-1.5 sm:px-3 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm transition">Follow Up</button>
                 <button type="button" onclick="switchPrimaryView('church-life')" data-primary-tab="church-life" class="primary-nav-tab flex-1 min-w-0 whitespace-nowrap text-center px-1.5 sm:px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Departments<span class="hidden sm:inline"> and Staff</span></button>
+                <button type="button" onclick="switchPrimaryView('registration')" data-primary-tab="registration" style="display:none" class="primary-nav-tab flex-1 min-w-0 whitespace-nowrap text-center px-1.5 sm:px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Register</button>
                 <button type="button" onclick="switchPrimaryView('financial-vault')" data-primary-tab="financial-vault" class="primary-nav-tab flex-1 min-w-0 whitespace-nowrap text-center px-1.5 sm:px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition"><span class="sm:hidden">Finance</span><span class="hidden sm:inline">Projects and Finance</span></button>
                 <button type="button" onclick="switchPrimaryView('reports')" data-primary-tab="reports" class="admin-only pastor-ok hidden primary-nav-tab flex-1 min-w-0 whitespace-nowrap text-center px-1.5 sm:px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Reports</button>
                 <button type="button" onclick="switchPrimaryView('access')" data-primary-tab="access" class="admin-only hidden primary-nav-tab flex-1 min-w-0 whitespace-nowrap text-center px-1.5 sm:px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Give Access</button>
@@ -3968,7 +3969,7 @@ html[data-preview="1"] #app-navigation{top:calc(4rem + 36px)}
             if (isRegistrationUser()) viewId = 'registration';   // registration people can only ever see the registration screen
             const allowedViews = ['people-follow-up', 'church-life', 'financial-vault', 'reports', 'special-access', 'registration', 'access'];
             if (!allowedViews.includes(viewId)) return;
-            if (viewId === 'registration' && !isRegistrationUser()) return;
+            if (viewId === 'registration' && !canUseRegView()) return;
             if (viewId === 'access' && !isAdmin) return;
             if (viewId === 'special-access' && !isAdmin && !accessUser) { openAdminLogin(); return; }
             if (viewId === 'church-life' && !(hasPerm('departments') || hasPerm('staff'))) {
@@ -4867,7 +4868,8 @@ html[data-preview="1"] #app-navigation{top:calc(4rem + 36px)}
             document.querySelectorAll('.primary-nav-tab').forEach(b => {
                 const t = b.dataset.primaryTab;
                 let showTab;
-                if (regOnly) showTab = false;
+                if (t === 'registration') showTab = !regOnly && isRegDeptLeader();
+                else if (regOnly) showTab = false;
                 else if (isAdmin) showTab = true;
                 else if (!signedIn) showTab = ['people-follow-up', 'special-access'].includes(t);
                 else if (t === 'church-life') showTab = hasPerm('departments') || hasPerm('staff');
@@ -5299,7 +5301,7 @@ html[data-preview="1"] #app-navigation{top:calc(4rem + 36px)}
             const l = accessPermListBase(u);
             return (u && u.role === 'registration' && !l.includes('reg_v2') && !l.includes('reg_attendance')) ? l.concat(['reg_attendance']) : l;   // older registration people keep attendance
         }
-        function regAttOn() { return !!accessUser && accessPermList(accessUser).includes('reg_attendance'); }
+        function regAttOn() { return isRegDeptLeader() || (!!accessUser && accessPermList(accessUser).includes('reg_attendance')); }
         function accessPermListBase(u) {
             if (!u) return [];
             const raw = u.permissions;
@@ -5313,8 +5315,12 @@ html[data-preview="1"] #app-navigation{top:calc(4rem + 36px)}
         function canFin() { return hasPerm('finance') || hasPerm('finance_edit'); }
         // ---------- Registration-only access: can only register people, nothing else ----------
         function isRegistrationUser() { return !isAdmin && !!accessUser && accessUser.role === 'registration'; }
+        // Leaders of the Registration department also get the registration screen (they keep their other sections, unlike Registration staff)
+        function isRegDeptLeader() { return !isAdmin && !!accessUser && accessUser.role === 'department_leader' && String(accessUser.department || '').split(';').some(d => /registration/i.test(d)); }
+        function canUseRegView() { return isRegistrationUser() || isRegDeptLeader(); }
         function regAllowedCats() {
             const map = { reg_member: 'MEMBER', reg_first_timer: 'FIRST_TIMER', reg_new_convert: 'NEW_CONVERT' };
+            if (isRegDeptLeader()) return ['MEMBER', 'FIRST_TIMER', 'NEW_CONVERT'];
             return accessPermList(accessUser).filter(k => map[k]).map(k => map[k]);
         }
         let regSessionAdded = [];
@@ -5609,30 +5615,8 @@ function renderAccessPage() {
         function renderAccessManager(card) {
             if (!isAdmin) return '';
             const depts = departments.map(d => `<option>${escapeHtml(d)}</option>`).join('');
-            return `<div class="${card}"><h3 class="text-sm font-extrabold text-slate-900">Give someone special access</h3>
-                <form onsubmit="addAccess(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs">
-                    <select id="acc-quick" onchange="fillAccessFromHead(this.value)" class="sm:col-span-4 px-3 py-2.5 bg-white border border-slate-300 rounded-xl font-semibold text-slate-700"><option value="">Quick fill: choose a department head (then type their email)</option>${Object.keys(DEPARTMENT_HEADS).map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)} – ${escapeHtml(DEPARTMENT_HEADS[d])}</option>`).join('')}</select>
-                    <input id="acc-email" type="email" required placeholder="Email" class="px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl">
-                    <input id="acc-name" type="text" placeholder="Name" class="px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl">
-                    <input id="acc-title" type="text" placeholder="Title, e.g. Pastor, Deaconess" class="px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl">
-                    <input id="acc-duties" type="text" placeholder="Role, e.g. Finance, Choir" class="px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl">
-                    <select id="acc-role" onchange="document.getElementById('acc-dept').classList.toggle('hidden', this.value!=='department_leader'); presetAccessPerms(this.value)" class="px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl"><option value="pastor">Pastor (sees everything, read-only)</option><option value="department_leader">Department leader</option><option value="follow_up">Follow Up (can only view Follow Up)</option><option value="registration">Registration (can only register people)</option></select>
-                    <select id="acc-dept" multiple title="Hold Ctrl or Cmd to pick more than one" class="hidden px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl">${depts}</select>
-                    <div id="acc-reg-box" class="hidden sm:col-span-4 flex flex-wrap items-center gap-x-4 gap-y-2 px-3 py-2.5 bg-sky-50 border border-sky-200 rounded-xl">
-                        <span class="font-black text-sky-900">This person can ONLY do:</span>
-                        <label class="inline-flex items-center gap-1.5 font-semibold text-slate-800"><input type="checkbox" class="acc-reg-perm" value="reg_member"> New members</label>
-                        <label class="inline-flex items-center gap-1.5 font-semibold text-slate-800"><input type="checkbox" class="acc-reg-perm" value="reg_first_timer"> First timers</label>
-                        <label class="inline-flex items-center gap-1.5 font-semibold text-slate-800"><input type="checkbox" class="acc-reg-perm" value="reg_new_convert"> New converts</label>
-                        <label class="inline-flex items-center gap-1.5 font-semibold text-slate-800"><input type="checkbox" class="acc-reg-perm" value="reg_attendance"> Mark attendance</label>
-                        <span class="text-slate-500 w-full">They cannot see anything else in the app.</span>
-                    </div>
-                    <div id="acc-sections-box" class="sm:col-span-4 flex flex-wrap items-center gap-x-4 gap-y-2 px-3 py-2.5 bg-amber-50 border border-amber-200 rounded-xl">
-                        <span class="font-black text-amber-900">This person can open:</span>
-                        <span class="text-slate-600 font-semibold">Follow Up (always)</span>
-                        ${accessSections().map(x => `<label class="inline-flex items-center gap-1.5 font-semibold text-slate-800"><input type="checkbox" class="acc-perm" value="${x[0]}"> ${x[1]}</label>`).join('')}
-                    </div>
-                    <button class="sm:col-span-4 bg-indigo-600 text-white font-bold rounded-xl py-2.5" id="acc-save-btn">Add</button>
-                </form><div id="access-list" class="space-y-1"></div></div>
+            return `<div class="${card}"><h3 class="text-sm font-extrabold text-slate-900">People with access</h3>
+                <div id="access-list" class="space-y-1"></div></div>
                 <div class="${card}"><h3 class="text-sm font-extrabold text-slate-900">Assign members to departments</h3>
                 <input id="assign-search" type="text" oninput="renderAssignList()" placeholder="Search a member" class="w-full px-3.5 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl"><div id="assign-list" class="space-y-1 max-h-72 overflow-y-auto"></div></div>`;
         }
@@ -5970,9 +5954,16 @@ function renderAccessPage() {
         }
         async function finishAccessLogin(c, email, remember, sess) {
             kemAccessErr = '';
-            const { data: row, error: rowErr } = await c.from('church_access').select('*').ilike('email', String(email || '').trim()).limit(1).maybeSingle();
+            let { data: row, error: rowErr } = await c.from('church_access').select('*').ilike('email', String(email || '').trim()).limit(1).maybeSingle();
             if (rowErr) { kemAccessErr = 'Signed in as ' + email + ', but the database refused to show your access (' + (rowErr.message || 'error') + '). The admin must run the access-permission SQL in Supabase.'; return false; }
             if (!row) { kemAccessErr = 'No access has been given to ' + email + '. Ask the admin to add this exact email in Give Access.'; await c.auth.signOut(); try { removeAccessSession(); } catch (e) {} return false; }
+            // A "Registration staff" code: they only get the registration screen, whatever role the database row carries
+            try {
+                if (String(row.email || '').toLowerCase().endsWith(CODE_DOMAIN)) {
+                    const cr = await c.from('church_signin_codes').select('area').ilike('email', String(row.email)).limit(1).maybeSingle();
+                    if (cr && cr.data && cr.data.area === 'registration') row = Object.assign({}, row, { role: 'registration', department: '', permissions: 'reg_member,reg_first_timer,reg_new_convert,reg_attendance,reg_v2' });
+                }
+            } catch (e) {}
             accessUser = row;
             kemSaveOfflineReg(row);
             recordDevice(c, row);
@@ -6080,7 +6071,7 @@ function renderAccessPage() {
             return '<p class="font-black text-slate-700">Signed-in devices: ' + list.length + '</p>' + list.map(d => `<p class="text-slate-600">&#128241; ${escapeHtml(d.label)} &middot; first ${escapeHtml(when(d.first_seen))} &middot; last opened ${escapeHtml(when(d.last_seen))}</p>`).join('');
         }
         let signinCodes = [];
-        function codeAreas() { return [['pastor', 'Pastor'], ['finance', 'Finance editor']].concat(departments.map(d => ['dept:' + d, d])); }
+        function codeAreas() { return [['pastor', 'Pastor'], ['finance', 'Finance editor'], ['registration', 'Registration staff']].concat(departments.map(d => ['dept:' + d, d])); }
         function codeAreaLabel(a) { const f = codeAreas().find(x => x[0] === a); return f ? f[1] : String(a).replace(/^dept:/, ''); }
         function signinCodesCardHTML(card) {
             return `<div class="${card}"><h3 class="text-sm font-extrabold text-slate-900">Sign-in codes</h3>
@@ -6120,7 +6111,7 @@ function renderAccessPage() {
                 const { data, error } = await c.from('church_signin_codes').select('area');
                 if (error) throw error;
                 const have = new Set((data || []).map(r => r.area));
-                for (const a of codeAreas()) if (!have.has(a[0])) await codeRpc('kem_create_code', { p_name: a[1], p_area: a[0] });
+                for (const a of codeAreas()) if (a[0] !== 'registration' && !have.has(a[0])) await codeRpc('kem_create_code', { p_name: a[1], p_area: a[0] });
                 showToast('Every area now has a code'); loadSigninCodes();
             } catch (e) { codeFail(e); loadSigninCodes(); }
         }
@@ -7021,7 +7012,6 @@ function renderAccessPage() {
             const firstTimers = members.filter(m => m.member_category === 'FIRST_TIMER' && getFirstVisitDate(m) === sd).sort(memberRankCompare);
             const converts = members.filter(m => m.member_category === 'NEW_CONVERT' && (String(m.salvation_date || '').slice(0, 10) === sd || getFirstVisitDate(m) === sd)).sort(memberRankCompare);
             const sect = (title, color, arr) => `<p class="text-xs font-black uppercase tracking-wider ${color}">${title} (${arr.length})</p><div class="space-y-1">${arr.length ? arr.map(row).join('') : '<p class="text-xs text-slate-400">None.</p>'}</div>`;
-            const note = total !== present.length ? `<p class="text-[11px] font-semibold text-amber-700">Total present counts the typed head count (${total}); ${present.length} names are listed below.</p>` : '';
             const w = document.createElement('div');
             w.id = 'att-view';
             w.className = 'fixed inset-0 bg-slate-900/60 flex items-end sm:items-center justify-center p-3';
@@ -7029,18 +7019,12 @@ function renderAccessPage() {
             w.innerHTML = `<div class="bg-slate-50 w-full max-w-lg max-h-[90vh] rounded-2xl shadow-xl flex flex-col overflow-hidden">
                 <div class="p-4 bg-white border-b border-slate-200 space-y-3">
                     <div class="flex items-start justify-between gap-3"><div><h3 class="text-sm font-black text-slate-900">Attendance &bull; ${escapeHtml(s.day_of_week || 'Service')}</h3><p class="text-xs text-slate-500">${escapeHtml(formatReportDate(s.service_date))}</p></div><button type="button" onclick="closeAttPopup()" class="text-slate-500 text-lg font-black leading-none px-2">&times;</button></div>
-                    <div class="grid grid-cols-2 gap-2"><button type="button" onclick="attGroupOptions('present')" class="text-left rounded-xl bg-emerald-50 border border-emerald-200 p-2.5"><p class="text-[10px] font-black uppercase tracking-wider text-emerald-800">Total present</p><p class="text-xl font-black text-slate-900">${total}</p><p class="text-[10px] font-bold text-emerald-800">Tap: PDF / follow-up</p></button><button type="button" onclick="attGroupOptions('absent')" class="text-left rounded-xl bg-rose-50 border border-rose-200 p-2.5"><p class="text-[10px] font-black uppercase tracking-wider text-rose-800">Total absent</p><p class="text-xl font-black text-slate-900">${absent.length}</p><p class="text-[10px] font-bold text-rose-800">Tap: PDF / follow-up</p></button></div>
-                    ${note}
-                    <div id="att-fu-report">${window.attFuReportHTML ? attFuReportHTML(s.id, present, absent) : ''}</div>
+                    <div class="grid grid-cols-2 gap-2"><button type="button" onclick="attGroupOptions('present')" class="text-left rounded-xl bg-emerald-50 border border-emerald-200 p-2.5"><p class="text-[10px] font-black uppercase tracking-wider text-emerald-800">Total present</p><p class="text-xl font-black text-slate-900">${total}</p></button><button type="button" onclick="attGroupOptions('absent')" class="text-left rounded-xl bg-rose-50 border border-rose-200 p-2.5"><p class="text-[10px] font-black uppercase tracking-wider text-rose-800">Total absent</p><p class="text-xl font-black text-slate-900">${absent.length}</p></button></div>
                     <div class="flex gap-2"><button type="button" onclick="downloadAttendanceView('pdf')" class="flex-1 bg-slate-900 text-white text-xs font-bold py-2.5 rounded-xl">Download PDF</button><button type="button" onclick="downloadAttendanceView('xlsx')" class="flex-1 bg-white border border-slate-300 text-slate-800 text-xs font-bold py-2.5 rounded-xl">Download Excel</button></div>
                 </div>
                 <div class="p-3 space-y-3 overflow-y-auto flex-1">
                     ${sect('First timers', 'text-indigo-800', firstTimers)}
                     ${sect('New converts', 'text-amber-800', converts)}
-                    <div class="flex items-center justify-between gap-2 pt-2"><p class="text-xs font-black uppercase tracking-wider text-emerald-800">Present (${present.length})</p><button type="button" onclick="attGroupOptions('present')" class="shrink-0 text-[11px] font-black text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-1">PDF / Follow-up &rsaquo;</button></div>
-                    <div class="space-y-1">${present.length ? present.map(row).join('') : '<p class="text-xs text-slate-400">No names recorded as present.</p>'}</div>
-                    <div class="flex items-center justify-between gap-2 pt-2"><p class="text-xs font-black uppercase tracking-wider text-rose-800">Absent (${absent.length})</p><button type="button" onclick="attGroupOptions('absent')" class="shrink-0 text-[11px] font-black text-rose-800 bg-rose-50 border border-rose-200 rounded-lg px-2.5 py-1">PDF / Follow-up &rsaquo;</button></div>
-                    <div class="space-y-1">${absent.length ? absent.map(row).join('') : '<p class="text-xs text-slate-400">Nobody was absent.</p>'}</div>
                 </div></div>`;
             document.body.appendChild(w);
         }
@@ -7423,6 +7407,7 @@ function renderAccessPage() {
                     regAttQuery = ''; const rq = document.getElementById('reg-att-q'); if (rq) rq.value = '';
                 } else {
                     await persistMemberToCloud(newMember);
+                    if (isRegDeptLeader()) { try { regNoteAdded(newMember); } catch (e) {} }
                 }
 
                 const label = category === 'FIRST_TIMER' ? 'First Timers' : category === 'NEW_CONVERT' ? 'New Converts' : 'Directory';
@@ -10203,10 +10188,10 @@ function renderAccessPage() {
     function isOn(sv, mid) { var e = sv && sv.present && sv.present[String(mid)]; return !!e && !e.off; }
     function count(sv) { return Object.keys(sv.present || {}).filter(function (k) { return !sv.present[k].off; }).length; }
     function zb(m) { try { return getZoneBadgeHTML(m.computedZone || computeMemberHealth(m).zone); } catch (e) { return ''; } }
-    function cats() { return isRegistrationUser() ? regAllowedCats() : (isAdmin ? ['MEMBER', 'FIRST_TIMER', 'NEW_CONVERT'] : []); }
+    function cats() { return canUseRegView() ? regAllowedCats() : (isAdmin ? ['MEMBER', 'FIRST_TIMER', 'NEW_CONVERT'] : []); }
     var CAT_BTN = { MEMBER: ['+ Member', '#7b1e3a', '#fff', '#7b1e3a'], FIRST_TIMER: ['+ First timer', '#1e3a8a', '#fff', '#1e3a8a'], NEW_CONVERT: ['+ New convert', '#fbf3d9', '#a67c00', '#c9a227'] };
     var CAT_WORD = { MEMBER: 'a member', FIRST_TIMER: 'a first timer', NEW_CONVERT: 'a new convert' };
-    function canMark() { return !!isAdmin || isRegistrationUser(); }
+    function canMark() { return !!isAdmin || canUseRegView(); }
     var TYPES = [['wed', 'Wednesday Service'], ['sun', 'Sunday Service'], ['kesha', 'Kesha'], ['eel', 'EEL Service'], ['main', 'Main Service'], ['conf', 'Conferences']];
     function normName(n) { return String(n || '').toLowerCase().replace(/service/g, '').replace(/[^a-z]/g, '').replace(/s$/, ''); }
     function typeLabel(k) { var t = TYPES.find(function (x) { return x[0] === k; }); return t ? t[1] : ''; }
@@ -10361,7 +10346,7 @@ function renderAccessPage() {
         sv.deleted = true; touch(sv.id); render('spa'); spUpdateCard();
     };
     window.spRenderReg = function () {
-        if (!isRegistrationUser()) return;
+        if (!canUseRegView()) return;
         var body = document.getElementById('registration-body'); if (!body) return;
         var card = document.getElementById('sp-reg-card');
         if (!card) {
