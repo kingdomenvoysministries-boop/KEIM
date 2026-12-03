@@ -2,6 +2,8 @@
 <html lang="en" class="h-full">
 <head>
 <script>window.KEM_HASH0 = location.hash || '';try{if(localStorage.getItem('kem_access_session_v1')||/(^|; )kem_rt=/.test(document.cookie)||/access_token=|type=(invite|signup|magiclink)/.test(location.hash))document.documentElement.dataset.pending='1';}catch(e){}</script>
+    <style id="kem-cover-css">#kem-cover{display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483000;background:#fff;align-items:center;justify-content:center}html[data-pending="1"] #kem-cover,html[data-cover="1"] #kem-cover{display:flex}#kem-cover img{width:112px;height:112px;object-fit:contain;animation:kemCoverPulse 1.6s ease-in-out infinite}@keyframes kemCoverPulse{0%,100%{opacity:1}50%{opacity:.55}}</style>
+<script>window.kemDataReady=new Promise(function(r){window.__kemDataDone=r;});</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Church Management App</title>
@@ -201,8 +203,10 @@ html[data-preview="1"] header{top:36px}
 html[data-preview="1"] #app-navigation{top:calc(4rem + 36px)}
 </style>
 <style id="tw-static">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.\!container{width:100%!important}.container{width:100%}@media (min-width:640px){.\!container{max-width:640px!important}.container{max-width:640px}}@media (min-width:768px){.\!container{max-width:768px!important}.container{max-width:768px}}@media (min-width:1024px){.\!container{max-width:1024px!important}.container{max-width:1024px}}@media (min-width:1280px){.\!container{max-width:1280px!important}.container{max-width:1280px}}@media (min-width:1536px){.\!container{max-width:1536px!important}.container{max-width:1536px}}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.visible{visibility:visible}.collapse{visibility:collapse}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.inset-x-0{left:0;right:0}.-right-1\.5{right:-.375rem}.-top-1\.5{top:-.375rem}.bottom-20{bottom:5rem}.bottom-4{bottom:1rem}.left-0{left:0}.left-4{left:1rem}.right-0{right:0}.right-3{right:.75rem}.right-4{right:1rem}.top-0{top:0}.top-16{top:4rem}.top-full{top:100%}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.z-\[70\]{z-index:70}.col-span-2{grid-column:span 2/span 2}.col-span-full{grid-column:1/-1}.mx-auto{margin-left:auto;margin-right:auto}.-mr-6{margin-right:-1.5rem}.-mt-6{margin-top:-1.5rem}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.ml-1\.5{margin-left:.375rem}.ml-auto{margin-left:auto}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.line-clamp-1{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-16{height:4rem}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-20{height:5rem}.h-3{height:.75rem}.h-3\.5{height:.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-60{height:15rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-full{height:100%}.h-px{height:1px}.max-h-72{max-height:18rem}.max-h-80{max-height:20rem}.max-h-\[85vh\]{max-height:85vh}.max-h-\[90vh\]{max-height:90vh}.max-h-\[92vh\]{max-height:92vh}.w-10{width:2.5rem}.w-12{width:3rem}.w-2\.5{width:.625rem}.w-20{width:5rem}.w-3{width:.75rem}.w-3\.5{width:.875rem}.w-36{width:9rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-full{width:100%}.min-w-0{min-width:0}.min-w-\[1\.25rem\]{min-width:1.25rem}.min-w-\[100px\]{min-width:100px}.min-w-\[160px\]{min-width:160px}.min-w-\[8\.5rem\]{min-width:8.5rem}.max-w-7xl{max-width:80rem}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.-translate-x-full{--tw-translate-x:-100%}.-translate-x-full,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.list-decimal{list-style-type:decimal}.list-disc{list-style-type:disc}.break-inside-avoid{-moz-column-break-inside:avoid;break-inside:avoid}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.justify-around{justify-content:space-around}.gap-0\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-x-3{-moz-column-gap:.75rem;column-gap:.75rem}.gap-y-0\.5{row-gap:.125rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.space-y-8>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-slate-100>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(241 245 249/var(--tw-divide-opacity,1))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.overflow-y-hidden{overflow-y:hidden}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.whitespace-pre-line{white-space:pre-line}.break-words{overflow-wrap:break-word}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.rounded-t-3xl{border-top-left-radius:1.5rem;border-top-right-radius:1.5rem}.rounded-bl-full{border-bottom-left-radius:9999px}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-amber-100{--tw-border-opacity:1;border-color:rgb(254 243 199/var(--tw-border-opacity,1))}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138/var(--tw-border-opacity,1))}.border-amber-200\/80{border-color:hsla(48,97%,77%,.8)}.border-emerald-100{--tw-border-opacity:1;border-color:rgb(209 250 229/var(--tw-border-opacity,1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208/var(--tw-border-opacity,1))}.border-emerald-200\/80{border-color:rgba(167,243,208,.8)}.border-emerald-700{--tw-border-opacity:1;border-color:rgb(4 120 87/var(--tw-border-opacity,1))}.border-indigo-100{--tw-border-opacity:1;border-color:rgb(224 231 255/var(--tw-border-opacity,1))}.border-indigo-200{--tw-border-opacity:1;border-color:rgb(199 210 254/var(--tw-border-opacity,1))}.border-indigo-400{--tw-border-opacity:1;border-color:rgb(129 140 248/var(--tw-border-opacity,1))}.border-purple-100{--tw-border-opacity:1;border-color:rgb(243 232 255/var(--tw-border-opacity,1))}.border-purple-200{--tw-border-opacity:1;border-color:rgb(233 213 255/var(--tw-border-opacity,1))}.border-purple-200\/80{border-color:rgba(233,213,255,.8)}.border-rose-100{--tw-border-opacity:1;border-color:rgb(255 228 230/var(--tw-border-opacity,1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211/var(--tw-border-opacity,1))}.border-rose-200\/80{border-color:rgba(254,205,211,.8)}.border-rose-300{--tw-border-opacity:1;border-color:rgb(253 164 175/var(--tw-border-opacity,1))}.border-rose-600{--tw-border-opacity:1;border-color:rgb(225 29 72/var(--tw-border-opacity,1))}.border-rose-800{--tw-border-opacity:1;border-color:rgb(159 18 57/var(--tw-border-opacity,1))}.border-rose-900{--tw-border-opacity:1;border-color:rgb(136 19 55/var(--tw-border-opacity,1))}.border-sky-100{--tw-border-opacity:1;border-color:rgb(224 242 254/var(--tw-border-opacity,1))}.border-sky-200{--tw-border-opacity:1;border-color:rgb(186 230 253/var(--tw-border-opacity,1))}.border-sky-200\/80{border-color:rgba(186,230,253,.8)}.border-sky-300{--tw-border-opacity:1;border-color:rgb(125 211 252/var(--tw-border-opacity,1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-200\/70{border-color:rgba(226,232,240,.7)}.border-slate-200\/80{border-color:rgba(226,232,240,.8)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.border-slate-600{--tw-border-opacity:1;border-color:rgb(71 85 105/var(--tw-border-opacity,1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1))}.border-slate-700\/60{border-color:rgba(51,65,85,.6)}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59/var(--tw-border-opacity,1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199/var(--tw-bg-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-amber-50\/60{background-color:rgba(255,251,235,.6)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-emerald-50\/50{background-color:rgba(236,253,245,.5)}.bg-emerald-50\/60{background-color:rgba(236,253,245,.6)}.bg-emerald-50\/70{background-color:rgba(236,253,245,.7)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.bg-indigo-100{--tw-bg-opacity:1;background-color:rgb(224 231 255/var(--tw-bg-opacity,1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255/var(--tw-bg-opacity,1))}.bg-indigo-50\/60{background-color:rgba(238,242,255,.6)}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229/var(--tw-bg-opacity,1))}.bg-purple-100{--tw-bg-opacity:1;background-color:rgb(243 232 255/var(--tw-bg-opacity,1))}.bg-purple-50\/50{background-color:rgba(250,245,255,.5)}.bg-purple-50\/70{background-color:rgba(250,245,255,.7)}.bg-purple-600{--tw-bg-opacity:1;background-color:rgb(147 51 234/var(--tw-bg-opacity,1))}.bg-red-100{--tw-bg-opacity:1;background-color:rgb(254 226 226/var(--tw-bg-opacity,1))}.bg-red-500{--tw-bg-opacity:1;background-color:rgb(239 68 68/var(--tw-bg-opacity,1))}.bg-red-600{--tw-bg-opacity:1;background-color:rgb(220 38 38/var(--tw-bg-opacity,1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.bg-rose-50\/50{background-color:rgba(255,241,242,.5)}.bg-rose-50\/60{background-color:rgba(255,241,242,.6)}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72/var(--tw-bg-opacity,1))}.bg-sky-100{--tw-bg-opacity:1;background-color:rgb(224 242 254/var(--tw-bg-opacity,1))}.bg-sky-100\/70{background-color:rgba(224,242,254,.7)}.bg-sky-400{--tw-bg-opacity:1;background-color:rgb(56 189 248/var(--tw-bg-opacity,1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255/var(--tw-bg-opacity,1))}.bg-sky-50\/50{background-color:rgba(240,249,255,.5)}.bg-sky-50\/70{background-color:rgba(240,249,255,.7)}.bg-sky-500{--tw-bg-opacity:1;background-color:rgb(14 165 233/var(--tw-bg-opacity,1))}.bg-sky-600{--tw-bg-opacity:1;background-color:rgb(2 132 199/var(--tw-bg-opacity,1))}.bg-sky-700{--tw-bg-opacity:1;background-color:rgb(3 105 161/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-300{--tw-bg-opacity:1;background-color:rgb(203 213 225/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-50\/60{background-color:rgba(248,250,252,.6)}.bg-slate-50\/70{background-color:rgba(248,250,252,.7)}.bg-slate-50\/80{background-color:rgba(248,250,252,.8)}.bg-slate-500{--tw-bg-opacity:1;background-color:rgb(100 116 139/var(--tw-bg-opacity,1))}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85/var(--tw-bg-opacity,1))}.bg-slate-700\/80{background-color:rgba(51,65,85,.8)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.bg-slate-800\/50{background-color:rgba(30,41,59,.5)}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-slate-900\/40{background-color:rgba(15,23,42,.4)}.bg-slate-900\/60{background-color:rgba(15,23,42,.6)}.bg-slate-900\/70{background-color:rgba(15,23,42,.7)}.bg-violet-100{--tw-bg-opacity:1;background-color:rgb(237 233 254/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/80{background-color:hsla(0,0%,100%,.8)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.from-indigo-50{--tw-gradient-from:#eef2ff var(--tw-gradient-from-position);--tw-gradient-to:rgba(238,242,255,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-purple-50{--tw-gradient-from:#faf5ff var(--tw-gradient-from-position);--tw-gradient-to:rgba(250,245,255,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-sky-50{--tw-gradient-from:#f0f9ff var(--tw-gradient-from-position);--tw-gradient-to:rgba(240,249,255,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.to-white{--tw-gradient-to:#fff var(--tw-gradient-to-position)}.object-contain{-o-object-fit:contain;object-fit:contain}.p-0{padding:0}.p-1{padding:.25rem}.p-1\.5{padding:.375rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-1{padding-bottom:.25rem}.pb-2{padding-bottom:.5rem}.pb-3{padding-bottom:.75rem}.pb-4{padding-bottom:1rem}.pb-6{padding-bottom:1.5rem}.pl-1\.5{padding-left:.375rem}.pl-4{padding-left:1rem}.pl-5{padding-left:1.25rem}.pr-4{padding-right:1rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.pt-2\.5{padding-top:.625rem}.pt-3{padding-top:.75rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.align-middle{vertical-align:middle}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[13px\]{font-size:13px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-none{line-height:1}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.05em}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183/var(--tw-text-opacity,1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.text-emerald-500{--tw-text-opacity:1;color:rgb(16 185 129/var(--tw-text-opacity,1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70/var(--tw-text-opacity,1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59/var(--tw-text-opacity,1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229/var(--tw-text-opacity,1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202/var(--tw-text-opacity,1))}.text-indigo-800{--tw-text-opacity:1;color:rgb(55 48 163/var(--tw-text-opacity,1))}.text-indigo-900{--tw-text-opacity:1;color:rgb(49 46 129/var(--tw-text-opacity,1))}.text-purple-800{--tw-text-opacity:1;color:rgb(107 33 168/var(--tw-text-opacity,1))}.text-purple-900{--tw-text-opacity:1;color:rgb(88 28 135/var(--tw-text-opacity,1))}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68/var(--tw-text-opacity,1))}.text-red-800{--tw-text-opacity:1;color:rgb(153 27 27/var(--tw-text-opacity,1))}.text-rose-300{--tw-text-opacity:1;color:rgb(253 164 175/var(--tw-text-opacity,1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133/var(--tw-text-opacity,1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94/var(--tw-text-opacity,1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60/var(--tw-text-opacity,1))}.text-rose-800{--tw-text-opacity:1;color:rgb(159 18 57/var(--tw-text-opacity,1))}.text-rose-900{--tw-text-opacity:1;color:rgb(136 19 55/var(--tw-text-opacity,1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161/var(--tw-text-opacity,1))}.text-sky-800{--tw-text-opacity:1;color:rgb(7 89 133/var(--tw-text-opacity,1))}.text-sky-900{--tw-text-opacity:1;color:rgb(12 74 110/var(--tw-text-opacity,1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-violet-800{--tw-text-opacity:1;color:rgb(91 33 182/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.underline-offset-2{text-underline-offset:2px}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-0{opacity:0}.opacity-60{opacity:.6}.opacity-70{opacity:.7}.opacity-80{opacity:.8}.opacity-90{opacity:.9}.shadow{--tw-shadow:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color),0 1px 2px -1px var(--tw-shadow-color)}.shadow,.shadow-2xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-lg,.shadow-md{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-sm,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.selection\:bg-indigo-500 ::-moz-selection{--tw-bg-opacity:1;background-color:rgb(99 102 241/var(--tw-bg-opacity,1))}.selection\:bg-indigo-500 ::selection{--tw-bg-opacity:1;background-color:rgb(99 102 241/var(--tw-bg-opacity,1))}.selection\:text-white ::-moz-selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:text-white ::selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:bg-indigo-500::-moz-selection{--tw-bg-opacity:1;background-color:rgb(99 102 241/var(--tw-bg-opacity,1))}.selection\:bg-indigo-500::selection{--tw-bg-opacity:1;background-color:rgb(99 102 241/var(--tw-bg-opacity,1))}.selection\:text-white::-moz-selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:text-white::selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:border-amber-300:hover{--tw-border-opacity:1;border-color:rgb(252 211 77/var(--tw-border-opacity,1))}.hover\:border-blue-300:hover{--tw-border-opacity:1;border-color:rgb(147 197 253/var(--tw-border-opacity,1))}.hover\:border-emerald-300:hover{--tw-border-opacity:1;border-color:rgb(110 231 183/var(--tw-border-opacity,1))}.hover\:border-emerald-400:hover{--tw-border-opacity:1;border-color:rgb(52 211 153/var(--tw-border-opacity,1))}.hover\:border-indigo-200:hover{--tw-border-opacity:1;border-color:rgb(199 210 254/var(--tw-border-opacity,1))}.hover\:border-indigo-300:hover{--tw-border-opacity:1;border-color:rgb(165 180 252/var(--tw-border-opacity,1))}.hover\:border-rose-300:hover{--tw-border-opacity:1;border-color:rgb(253 164 175/var(--tw-border-opacity,1))}.hover\:bg-amber-50:hover{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.hover\:bg-black:hover{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.hover\:bg-blue-50:hover{--tw-bg-opacity:1;background-color:rgb(239 246 255/var(--tw-bg-opacity,1))}.hover\:bg-emerald-100:hover{--tw-bg-opacity:1;background-color:rgb(209 250 229/var(--tw-bg-opacity,1))}.hover\:bg-emerald-50:hover{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87/var(--tw-bg-opacity,1))}.hover\:bg-indigo-100:hover{--tw-bg-opacity:1;background-color:rgb(224 231 255/var(--tw-bg-opacity,1))}.hover\:bg-indigo-50:hover{--tw-bg-opacity:1;background-color:rgb(238 242 255/var(--tw-bg-opacity,1))}.hover\:bg-indigo-700:hover{--tw-bg-opacity:1;background-color:rgb(67 56 202/var(--tw-bg-opacity,1))}.hover\:bg-purple-700:hover{--tw-bg-opacity:1;background-color:rgb(126 34 206/var(--tw-bg-opacity,1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.hover\:bg-rose-50:hover{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.hover\:bg-rose-700:hover{--tw-bg-opacity:1;background-color:rgb(190 18 60/var(--tw-bg-opacity,1))}.hover\:bg-sky-700:hover{--tw-bg-opacity:1;background-color:rgb(3 105 161/var(--tw-bg-opacity,1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.hover\:bg-slate-50\/70:hover{background-color:rgba(248,250,252,.7)}.hover\:bg-slate-50\/80:hover{background-color:rgba(248,250,252,.8)}.hover\:bg-slate-600:hover{--tw-bg-opacity:1;background-color:rgb(71 85 105/var(--tw-bg-opacity,1))}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.hover\:text-indigo-600:hover{--tw-text-opacity:1;color:rgb(79 70 229/var(--tw-text-opacity,1))}.hover\:text-indigo-800:hover{--tw-text-opacity:1;color:rgb(55 48 163/var(--tw-text-opacity,1))}.hover\:text-slate-600:hover{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.hover\:text-slate-700:hover{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.hover\:text-slate-900:hover{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.hover\:shadow-md:hover{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-1:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.focus\:ring-1:focus,.focus\:ring-2:focus{box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.focus\:ring-amber-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(245 158 11/var(--tw-ring-opacity,1))}.focus\:ring-emerald-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(16 185 129/var(--tw-ring-opacity,1))}.focus\:ring-indigo-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(99 102 241/var(--tw-ring-opacity,1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95}.active\:scale-95:active,.active\:scale-\[0\.99\]:active{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99}.disabled\:cursor-not-allowed:disabled{cursor:not-allowed}.disabled\:opacity-40:disabled{opacity:.4}.group:hover .group-hover\:scale-110{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width:640px){.sm\:left-auto{left:auto}.sm\:col-span-1{grid-column:span 1/span 1}.sm\:col-span-2{grid-column:span 2/span 2}.sm\:col-span-3{grid-column:span 3/span 3}.sm\:col-span-4{grid-column:span 4/span 4}.sm\:mb-3{margin-bottom:.75rem}.sm\:inline{display:inline}.sm\:hidden{display:none}.sm\:h-11{height:2.75rem}.sm\:h-64{height:16rem}.sm\:w-1\/3{width:33.333333%}.sm\:w-1\/4{width:25%}.sm\:w-11{width:2.75rem}.sm\:w-60{width:15rem}.sm\:w-72{width:18rem}.sm\:w-auto{width:auto}.sm\:max-w-sm{max-width:24rem}.sm\:max-w-xs{max-width:20rem}.sm\:flex-none{flex:none}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-start{align-items:flex-start}.sm\:items-center{align-items:center}.sm\:justify-between{justify-content:space-between}.sm\:gap-2{gap:.5rem}.sm\:gap-4{gap:1rem}.sm\:gap-6{gap:1.5rem}.sm\:rounded-2xl{border-radius:1rem}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:px-2\.5{padding-left:.625rem;padding-right:.625rem}.sm\:px-3{padding-left:.75rem;padding-right:.75rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:px-8{padding-left:2rem;padding-right:2rem}.sm\:py-1{padding-top:.25rem;padding-bottom:.25rem}.sm\:py-2{padding-top:.5rem;padding-bottom:.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-xs{font-size:.75rem;line-height:1rem}}@media (min-width:768px){.md\:bottom-20{bottom:5rem}.md\:bottom-4{bottom:1rem}.md\:bottom-5{bottom:1.25rem}.md\:col-span-2{grid-column:span 2/span 2}.md\:mt-0\.5{margin-top:.125rem}.md\:block{display:block}.md\:flex{display:flex}.md\:grid{display:grid}.md\:hidden{display:none}.md\:max-w-4xl{max-width:56rem}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.md\:gap-x-8{-moz-column-gap:2rem;column-gap:2rem}.md\:gap-y-2{row-gap:.5rem}.md\:space-y-0>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0px*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0px*var(--tw-space-y-reverse))}.md\:pt-3{padding-top:.75rem}.md\:text-left{text-align:left}.md\:text-\[11px\]{font-size:11px}.md\:text-sm{font-size:.875rem;line-height:1.25rem}.md\:font-bold{font-weight:700}.md\:uppercase{text-transform:uppercase}.md\:tracking-wider{letter-spacing:.05em}}@media (min-width:1024px){.lg\:columns-2{-moz-columns:2;column-count:2}.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:gap-x-3{-moz-column-gap:.75rem;column-gap:.75rem}.lg\:p-8{padding:2rem}.lg\:px-8{padding-left:2rem;padding-right:2rem}}</style>
+<style>@keyframes kemBlink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.25;transform:scale(1.25)}}#chat-fab-badge{animation:kemBlink 1s ease-in-out infinite}</style>
 </head>
 <body class="bg-slate-50 text-slate-800 h-full flex flex-col antialiased selection:bg-indigo-500 selection:text-white">
+    <div id="kem-cover" aria-hidden="true"><img src="logo.png" alt=""></div>
 
     <div id="preview-bar"><span id="preview-label">Viewing as</span><button type="button" onclick="exitAccessPreview()" style="background:#fff;color:#7a5c0a;border-radius:8px;padding:4px 10px;font-size:11px;font-weight:900">&larr; Back to Admin dashboard</button></div>
     <div id="signin-gate" class="hidden" style="position:fixed;top:0;right:0;bottom:0;left:0;z-index:45;background:#fff"></div>
@@ -383,14 +387,13 @@ html[data-preview="1"] #app-navigation{top:calc(4rem + 36px)}
                     </div>
                 </div>
 
-                <div onclick="switchTab('missedlastsunday')" class="cursor-pointer bg-white border border-amber-200/80 rounded-2xl p-4 sm:p-5 shadow-sm hover:shadow-md transition relative overflow-hidden group">
-                    <div class="absolute top-0 right-0 w-20 h-20 bg-amber-50 rounded-bl-full -mr-6 -mt-6 transition group-hover:scale-110"></div>
+                <div onclick="switchTab('specialservices')" class="cursor-pointer bg-white rounded-2xl p-4 sm:p-5 shadow-sm hover:shadow-md transition relative overflow-hidden group" style="border:1px solid #c7d2fe">
                     <div class="relative">
                         <div class="flex items-center justify-between mb-2 sm:mb-3">
-                            <span class="px-2 py-0.5 sm:px-2.5 sm:py-1 bg-amber-100 text-amber-800 text-[10px] sm:text-xs font-black rounded-lg uppercase tracking-wider">Missed Previous Sunday</span>
+                            <span class="px-2 py-0.5 sm:px-2.5 sm:py-1 bg-indigo-100 text-indigo-800 text-[10px] sm:text-xs font-black rounded-lg uppercase tracking-wider">Special Services</span>
                         </div>
-                        <h3 id="stat-missed-sunday-count" class="text-2xl sm:text-3xl font-black text-slate-900">0</h3>
-                        <p id="stat-missed-sunday-date" class="text-[11px] sm:text-xs text-slate-500 mt-1 line-clamp-1">Latest recorded Sunday</p>
+                        <h3 id="stat-special-count" class="text-2xl sm:text-3xl font-black text-slate-900">0</h3>
+                        <p id="stat-special-sub" class="text-[11px] sm:text-xs text-slate-500 mt-1 line-clamp-1">Men's service, EEL, Keshas, conferences</p>
                     </div>
                 </div>
             </div>
@@ -718,18 +721,20 @@ html[data-preview="1"] #app-navigation{top:calc(4rem + 36px)}
             </div>
         </section>
 
-        <section id="tab-missedlastsunday" class="tab-section hidden space-y-4">
-            <div class="bg-white border border-amber-200 rounded-2xl p-4 sm:p-6 shadow-sm space-y-4">
-                <div class="flex items-start justify-between gap-3">
-                    <div>
-                        <span class="px-2.5 py-1 bg-amber-100 text-amber-800 text-xs font-black rounded-lg uppercase tracking-wider">Missed Previous Sunday</span>
-                        <p id="missed-last-sunday-subtitle" class="hidden text-xs text-slate-500 mt-1">Only people not marked present for that Sunday appear here.</p>
-                    </div>
-                    <span id="missed-last-sunday-count-pill" class="shrink-0 px-2.5 py-1 bg-amber-100 text-amber-800 text-xs font-bold rounded-lg">0 people</span>
+        <section id="tab-specialservices" class="tab-section hidden space-y-4">
+            <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm space-y-4" style="border:1px solid #c7d2fe;max-width:42rem">
+                <div>
+                    <span class="px-2.5 py-1 bg-indigo-100 text-indigo-800 text-xs font-black rounded-lg uppercase tracking-wider">Special Services</span>
+                    <p class="text-xs text-slate-500 mt-2">Men's service, EEL, Keshas, conferences and other special days. Everyone who comes is recorded here. Health zones are worked out from Sundays only, so nothing here changes a zone.</p>
                 </div>
-                <div id="missed-last-sunday-list-container" class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    <div class="text-center py-8 text-slate-400 text-xs">Loading attendance…</div>
-                </div>
+                <form id="sp-create" onsubmit="spCreate(event)" class="admin-only hidden grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                    <input id="sp-name" list="sp-names" required maxlength="50" placeholder="Name, e.g. Men's Service" class="px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl">
+                    <datalist id="sp-names"><option value="Men's Service"></option><option value="EEL"></option><option value="Keshas"></option><option value="Conference"></option></datalist>
+                    <input id="sp-date" type="date" required class="px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl">
+                    <button class="bg-slate-900 text-white font-bold rounded-xl py-2.5">Add special service</button>
+                </form>
+                <div id="spa-box"></div>
+                <button type="button" onclick="spDelete()" class="admin-only hidden text-xs font-bold text-rose-600">Delete the selected special service</button>
             </div>
         </section>
 
@@ -1240,12 +1245,18 @@ html[data-preview="1"] #app-navigation{top:calc(4rem + 36px)}
     <div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
         <div class="bg-white rounded-t-3xl sm:rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-2xl space-y-4 border border-slate-100">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h3 class="text-base font-black text-slate-900 flex items-center gap-2"><img src="logo.png" alt="" class="w-7 h-7 object-contain"> Sign in</h3>
+                <h3 class="text-base font-black text-slate-900 flex items-center gap-2"><img src="logo.png" alt="" class="w-7 h-7 object-contain"> <span id="signin-title">Sign in</span></h3>
                 <button onclick="closeAdminLogin()" class="text-slate-400 hover:text-slate-600 p-1.5 rounded-lg bg-slate-100">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
-            <form class="space-y-3" onsubmit="event.preventDefault(); submitAdminLogin(); return false;">
+            <div class="space-y-2 pb-3 border-b border-slate-100">
+                <input type="text" id="signin-code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Sign-in code" aria-label="Sign-in code" onkeydown="if(event.key==='Enter'){event.preventDefault();submitSigninCode();}" class="w-full px-3.5 py-2.5 text-sm font-bold uppercase bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <p id="signin-code-error" class="text-xs font-semibold text-rose-600 hidden"></p>
+                <button type="button" id="signin-code-btn" onclick="submitSigninCode()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">Sign in</button>
+            </div>
+            
+            <form id="admin-email-form" class="hidden space-y-3" onsubmit="event.preventDefault(); submitAdminLogin(); return false;">
                 <input type="email" id="admin-login-email" name="username" autocomplete="username" placeholder="Email" oninput="updateLoginMode()" class="w-full px-3.5 py-2.5 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
                 <div id="admin-pass-area" class="space-y-3 hidden">
                 <input type="password" id="admin-login-password" name="password" autocomplete="current-password" placeholder="Password" onkeydown="if(event.key==='Enter') submitAdminLogin()" class="w-full px-3.5 py-2.5 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" />
@@ -1487,7 +1498,6 @@ html[data-preview="1"] #app-navigation{top:calc(4rem + 36px)}
     </div>
 
     <!-- Toast Notification Banner -->
-    <button type="button" id="chat-alert-bar" onclick="switchPrimaryView('special-access')" class="hidden fixed top-0 inset-x-0 z-[70] bg-red-600 text-white text-[11px] font-bold py-1 text-center shadow"><span id="chat-alert-text"></span> &middot; tap to read</button>
     <div id="toast-banner" class="fixed bottom-20 md:bottom-4 right-4 left-4 sm:left-auto z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-xs font-bold border border-slate-800">
         <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400 shrink-0"></i>
         <span id="toast-msg">Action completed successfully</span>
@@ -1615,6 +1625,7 @@ html[data-preview="1"] #app-navigation{top:calc(4rem + 36px)}
             'services': 'Attendance Log',
             'blackzone': 'Black Zone Manager',
             'missedlastsunday': 'Missed Previous Sunday',
+            'specialservices': 'Special Services',
             'callreport': 'Calls Report',
             'growth': 'Growth Targets',
             'soulwinning': 'Soul Winning Missions'
@@ -1652,6 +1663,7 @@ html[data-preview="1"] #app-navigation{top:calc(4rem + 36px)}
             console.error('Supabase ' + action + ' failed:', err);
             setDbBadge('error');
             const now = Date.now();
+            if (navigator.onLine === false && isRegistrationUser()) return;   // registration works offline: no scary error
             if (now - lastCloudErrorToast > 5000) {
                 lastCloudErrorToast = now;
                 showToast('Cloud save failed (' + ((err && err.message) || 'unknown error') + '). Saved on this device only.');
@@ -1735,6 +1747,7 @@ html[data-preview="1"] #app-navigation{top:calc(4rem + 36px)}
                 }
             } catch (e) { console.warn('Quick start from saved copy skipped:', e); }
             await loadDataFromSupabase();
+            try { window.__kemDataDone && window.__kemDataDone(); } catch (e) {}
             renderAll();
             lucide.createIcons();
             startRealtimeSync();
@@ -2244,6 +2257,7 @@ html[data-preview="1"] #app-navigation{top:calc(4rem + 36px)}
             if (activeTab === 'dashboard') { renderSundayComparisonChart(); renderWednesdayComparisonChart(); }
             if (activeTab === 'members') renderMembersList();
             if (activeTab === 'missedlastsunday') renderMissedLastSunday();
+            try { if (window.spRender) { spRender('spa'); spUpdateCard(); } } catch (e) {}
             if (activeTab === 'firsttimers') renderFirstTimersList();
             if (activeTab === 'newconverts') renderNewConvertsList();
             if (activeTab === 'zone') renderZoneView();
@@ -2430,11 +2444,14 @@ html[data-preview="1"] #app-navigation{top:calc(4rem + 36px)}
             // Finished months collapse into ONE average bar each. The most recent finished month also keeps its last
             // service as its own bar, then the current month shows every service, so the chart never gets crowded.
             const st = getServiceTrend(serviceList);
-            const curMonth = String(referenceDateStr).slice(0, 7);
-            const curYear = curMonth.slice(0, 4);
+            let curMonth = String(referenceDateStr).slice(0, 7);
+            let curYear = curMonth.slice(0, 4);
             const byMonth = {};
             st.forEach(t => { const k = String(t.service.service_date).slice(0, 7); (byMonth[k] = byMonth[k] || []).push(t); });
             const monthKeys = Object.keys(byMonth).sort();
+            // A month only collapses into its average once the NEXT month's first service has attendance recorded,
+            // so November stays as separate bars until the first Sunday of December is in, and so on every month.
+            if (monthKeys.length) { curMonth = monthKeys[monthKeys.length - 1]; curYear = curMonth.slice(0, 4); }
             const pastKeys = monthKeys.filter(k => k < curMonth);
             const dayLabel = s => {
                 const d = new Date(s.service_date + 'T00:00:00');
@@ -2447,7 +2464,7 @@ html[data-preview="1"] #app-navigation{top:calc(4rem + 36px)}
                 const avg = Math.round(arr.reduce((sum, t) => sum + t.total, 0) / arr.length);
                 const mon = new Date(k + '-01T00:00:00').toLocaleDateString('en-US', k.slice(0, 4) === curYear ? { month: 'short' } : { month: 'short', year: '2-digit' });
                 trend.push({
-                    label: mon + ' avg', total: avg, prefix: 'Avg', avg: true,
+                    label: mon + ' avg', total: avg, prefix: 'Avg', avg: true, ids: arr.map(x => x.service.id), monthLabel: new Date(k + '-01T00:00:00').toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }),
                     delta: prevAvg === null ? null : avg - prevAvg
                 });
                 prevAvg = avg;
@@ -2479,6 +2496,7 @@ html[data-preview="1"] #app-navigation{top:calc(4rem + 36px)}
                         borderWidth: 1,
                         borderRadius: 8,
                         barPercentage: 0.55,
+                        maxBarThickness: 64,
                         categoryPercentage: 0.75
                     }]
                 },
@@ -2487,8 +2505,8 @@ html[data-preview="1"] #app-navigation{top:calc(4rem + 36px)}
                     responsive: true,
                     maintainAspectRatio: false,
                     events: ['click', 'mousemove'],
-                    onClick: (evt, els) => { if (!els || !els.length) return; const t = trend[els[0].index]; if (t && t.sid) openServiceBarPopup(t.sid); },
-                    onHover: (evt, els) => { try { const t = els && els.length ? trend[els[0].index] : null; evt.native.target.style.cursor = (t && t.sid) ? 'pointer' : 'default'; } catch (e) {} },
+                    onClick: (evt, els) => { if (!els || !els.length) return; const t = trend[els[0].index]; if (t && t.sid) openServiceBarPopup(t.sid); else if (t && t.avg && t.ids) openMonthPopup(t.monthLabel, t.ids); },
+                    onHover: (evt, els) => { try { const t = els && els.length ? trend[els[0].index] : null; evt.native.target.style.cursor = (t && (t.sid || t.avg)) ? 'pointer' : 'default'; } catch (e) {} },
                     layout: { padding: { top: 40 } },
                     plugins: {
                         legend: { display: false },
@@ -4893,12 +4911,18 @@ html[data-preview="1"] #app-navigation{top:calc(4rem + 36px)}
         function openAdminLogin() {
             try { document.getElementById('admin-login-email').value = localStorage.getItem('kem_last_email') || ''; } catch (e) {}
             updateLoginMode();
+            try {
+                const q = new URLSearchParams(location.search), who = (q.get('for') || '').trim().slice(0, 40), isAdm = q.has('admin');
+                document.getElementById('signin-title').textContent = isAdm ? 'Admin sign in' : (who ? who + ' sign in' : 'Sign in');
+                document.getElementById('admin-email-form').classList.toggle('hidden', !isAdm);
+                document.getElementById('signin-code').closest('div').classList.toggle('hidden', isAdm);
+            } catch (e) {}
             try { const ca = document.getElementById('code-area'); if (ca) ca.classList.add('hidden'); const lc = document.getElementById('login-code'); if (lc) lc.value = ''; } catch (e) {}
             document.getElementById('admin-login-password').value = '';
             const err = document.getElementById('admin-login-error');
             err.textContent = ''; err.classList.add('hidden');
             document.getElementById('admin-login-modal').classList.remove('hidden');
-            setTimeout(() => document.getElementById('admin-login-email').focus(), 50);
+            setTimeout(() => { const f = new URLSearchParams(location.search).has('admin') ? document.getElementById('admin-login-email') : document.getElementById('signin-code'); if (f) f.focus(); }, 50);
         }
 
         function closeAdminLogin() {
@@ -5316,40 +5340,40 @@ html[data-preview="1"] #app-navigation{top:calc(4rem + 36px)}
             if (!document.getElementById('reg-att-q')) {
                 const cats = regAllowedCats();
                 const defs = {
-                    MEMBER: ['+ New member', 'reg-btn-member'],
+                    MEMBER: ['+ Member', 'reg-btn-member'],
                     FIRST_TIMER: ['+ First timer', 'reg-btn-ft'],
                     NEW_CONVERT: ['+ New convert', 'reg-btn-nc']
                 };
                 const buttons = cats.map(c => `<button type="button" onclick="openAddMemberModal('${c}')" class="reg-btn ${defs[c][1]}">${defs[c][0]}</button>`).join('');
                 box.innerHTML = `<style>
-                    #registration-body{--mar:#7a1f2b;--mar-d:#5e1620;--gold:#c9a227;--gold-d:#a67c00;--gold-l:#fbf3d9;--gold-b:#e8d28a}
+                    #registration-body{--mar:#7b1e3a;--mar-d:#5f1530;--gold:#c9a227;--gold-d:#a67c00;--gold-l:#fbf3d9;--gold-b:#e8d28a;--blue:#1e3a8a;--blue-d:#172b69;--blue-l:#eef3fb;--blue-b:#c3d2ee}
                     #registration-body .reg-card{background:#fff;border:1px solid var(--gold-b);border-radius:16px;padding:10px 12px}
-                    #registration-body .reg-stat{border-radius:14px;padding:8px 12px;border:1px solid var(--gold-b);background:var(--gold-l);min-width:0}
+                    #registration-body .reg-stat{border-radius:14px;padding:8px 12px;border:1px solid var(--blue-b);background:var(--blue-l);min-width:0}
                     #registration-body .reg-stat.is-new{background:var(--mar);border-color:var(--mar);color:#fff}
-                    #registration-body .reg-stat .n{font-size:26px;line-height:1;font-weight:900;color:var(--mar)}
-                    #registration-body .reg-stat.is-new .n{color:#f3e3a8}
-                    #registration-body .reg-stat .l{font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--gold-d)}
-                    #registration-body .reg-stat.is-new .l{color:#f3e3a8}
-                    #registration-body .reg-stat .s{font-size:10px;font-weight:600;color:#7a5c0a;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-                    #registration-body .reg-stat.is-new .s{color:#fbe9b0}
+                    #registration-body .reg-stat .n{font-size:26px;line-height:1;font-weight:900;color:var(--blue)}
+                    #registration-body .reg-stat.is-new .n{color:#fff}
+                    #registration-body .reg-stat .l{font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--blue)}
+                    #registration-body .reg-stat.is-new .l{color:#fff}
+                    #registration-body .reg-stat .s{font-size:10px;font-weight:600;color:#475a85;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+                    #registration-body .reg-stat.is-new .s{color:#fff}
                     #registration-body .reg-btn{flex:1 1 0;min-width:0;border-radius:12px;padding:10px 6px;font-size:12px;font-weight:800;text-align:center;border:2px solid var(--mar);cursor:pointer}
                     #registration-body .reg-btn-member{background:var(--mar);color:#fff}
                     #registration-body .reg-btn-member:hover{background:var(--mar-d)}
-                    #registration-body .reg-btn-ft{background:var(--gold);border-color:var(--gold);color:#fff}
-                    #registration-body .reg-btn-ft:hover{background:var(--gold-d);border-color:var(--gold-d)}
-                    #registration-body .reg-btn-nc{background:var(--gold-l);color:var(--mar)}
+                    #registration-body .reg-btn-ft{background:var(--blue);border-color:var(--blue);color:#fff}
+                    #registration-body .reg-btn-ft:hover{background:var(--blue-d);border-color:var(--blue-d)}
+                    #registration-body .reg-btn-nc{background:var(--gold-l);color:var(--gold-d);border-color:var(--gold)}
                     #registration-body .reg-btn-nc:hover{background:#f3e3a8}
-                    #registration-body input:focus{outline:none !important;box-shadow:0 0 0 2px var(--gold) !important;border-color:var(--gold) !important}
+                    #registration-body input:focus{outline:none !important;box-shadow:0 0 0 2px var(--blue) !important;border-color:var(--blue) !important}
                     #registration-body input[type=checkbox]{accent-color:var(--mar)}
-                    #registration-body .border-emerald-300{border-color:var(--gold) !important}
-                    #registration-body .bg-emerald-50{background-color:var(--gold-l) !important}
-                    #registration-body .border-emerald-200{border-color:var(--gold-b) !important}
-                    #registration-body .bg-emerald-50\\/60{background-color:var(--gold-l) !important}
+                    #registration-body .border-emerald-300{border-color:var(--blue) !important}
+                    #registration-body .bg-emerald-50{background-color:var(--blue-l) !important}
+                    #registration-body .border-emerald-200{border-color:var(--blue-b) !important}
+                    #registration-body .bg-emerald-50\\/60{background-color:var(--blue-l) !important}
                     #registration-body .bg-emerald-600{background-color:var(--mar) !important}
                     #registration-body .bg-emerald-600:hover{background-color:var(--mar-d) !important}
-                    #registration-body .bg-sky-600{background-color:var(--mar) !important}
-                    #registration-body .bg-sky-600:hover{background-color:var(--mar-d) !important}
-                    #registration-body .text-emerald-700{color:var(--mar) !important}
+                    #registration-body .bg-sky-600{background-color:var(--blue) !important}
+                    #registration-body .bg-sky-600:hover{background-color:var(--blue-d) !important}
+                    #registration-body .text-emerald-700{color:var(--blue) !important}
                     #registration-body .text-rose-600{color:#b91c1c !important}
                 </style>
                 <div class="grid grid-cols-2 gap-2">
@@ -5357,20 +5381,20 @@ html[data-preview="1"] #app-navigation{top:calc(4rem + 36px)}
                     <div class="reg-stat is-new"><div class="l">Registered new</div><div class="n" id="reg-stat-new">0</div><div class="s" id="reg-stat-new-sub">none yet</div></div>
                 </div>
                 <div class="reg-card space-y-2">
-                    <h2 class="text-sm font-black" style="color:#7a1f2b">Registration</h2>
+                    <h2 class="text-sm font-black" style="color:var(--mar)">Registration</h2>
                     <div class="flex gap-2">${buttons || '<p class="text-xs text-slate-500">You have not been given anything to register yet. Ask the admin.</p>'}</div>
                 </div>
                 <div class="reg-card space-y-2">
                     <div class="flex items-center justify-between gap-2">
-                        <h2 class="text-sm font-black whitespace-nowrap" style="color:#7a1f2b">Mark attendance</h2>
+                        <h2 class="text-sm font-black whitespace-nowrap" style="color:var(--mar)">Mark attendance</h2>
                         <input id="reg-att-date" type="date" onchange="regPickDate(this.value)" class="w-36 px-2.5 py-1.5 text-xs font-bold bg-slate-50 border border-slate-200 rounded-lg" />
                     </div>
                     <p id="reg-att-date-note" class="text-[11px] font-bold text-slate-500 -mt-1"></p>
-                    <input id="reg-att-q" type="search" autocomplete="off" oninput="regAttQuery=this.value;regRenderResults()" placeholder="Type a name (3 letters)..." class="w-full px-3 py-2.5 text-sm font-semibold bg-slate-50 border border-slate-300 rounded-xl" />
+                    <input id="reg-att-q" type="search" autocomplete="off" oninput="regAttQuery=this.value;regRenderResults()" placeholder="Type a name..." class="w-full px-3 py-2.5 text-sm font-semibold bg-slate-50 border border-slate-300 rounded-xl" />
                     <p id="reg-att-count" class="hidden"></p>
                     <div id="reg-att-results" class="space-y-1"></div>
                     <div class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-2 space-y-1">
-                        <p class="text-[11px] font-extrabold text-slate-800">Total number attended (no names needed)</p>
+                        <p class="text-[11px] font-extrabold text-slate-800">Total number attended</p>
                         <div class="flex items-center gap-2">
                             <input id="reg-total-input" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 250" onkeydown="if(event.key==='Enter'){event.preventDefault();regSaveTotal();}" class="min-w-0 flex-1 px-3 py-2 text-sm font-semibold bg-white border border-slate-300 rounded-lg" />
                             <button type="button" onclick="regSaveTotal()" class="shrink-0 bg-emerald-600 text-white text-xs font-bold px-4 py-2.5 rounded-lg">Save total</button>
@@ -5379,7 +5403,7 @@ html[data-preview="1"] #app-navigation{top:calc(4rem + 36px)}
                     </div>
                 </div>
                 <div class="reg-card space-y-1.5">
-                    <h3 id="reg-done-title" class="text-xs font-extrabold" style="color:#7a1f2b"></h3>
+                    <h3 id="reg-done-title" class="text-xs font-extrabold" style="color:var(--mar)"></h3>
                     <div id="reg-done-list" class="space-y-1"></div>
                 </div>`;
             }
@@ -5395,6 +5419,7 @@ html[data-preview="1"] #app-navigation{top:calc(4rem + 36px)}
             const dt = document.getElementById('reg-done-title'); if (dt) dt.textContent = `Registered by you in this session (${regSessionAdded.length})`;
             const dl = document.getElementById('reg-done-list'); if (dl) dl.innerHTML = done || '<p class="text-xs text-slate-400">No one yet.</p>';
             regRenderResults();
+            try { if (window.spRenderReg) spRenderReg(); } catch (e) {}
         }
         function regUpdateStats() {
             const svc = regCurrentService();
@@ -5461,9 +5486,37 @@ html[data-preview="1"] #app-navigation{top:calc(4rem + 36px)}
                 const on = m.attendance && attendanceIsPresent(m.attendance[svc.id]);
                 return `<label class="flex items-center justify-between gap-3 rounded-lg border ${on ? 'border-emerald-300 bg-emerald-50' : 'border-slate-200 bg-white'} px-3 py-2 cursor-pointer">
                     <span class="min-w-0"><span class="block truncate text-sm font-extrabold text-slate-900">${escapeHtml(m.name)}</span><span class="block truncate text-[11px] text-slate-500">${escapeHtml(m.phone || 'No phone listed')}${m.location ? ' \u2022 ' + escapeHtml(m.location) : ''}</span></span>
+                    <button type="button" onclick="event.preventDefault();event.stopPropagation();regOpenEdit('${escapeHtml(String(m.id))}')" class="shrink-0 text-[11px] font-extrabold px-2.5 py-1 rounded-lg border" style="color:#a67c00;border-color:#e8d28a;background:#fbf3d9">Edit</button>
                     <input type="checkbox" ${on ? 'checked' : ''} onchange="regToggle('${escapeHtml(String(m.id))}', this.checked, this)" class="h-5 w-5 shrink-0 rounded border-slate-300" />
                 </label>`;
             }).join('') + (found.length ? '' : '<p class="text-xs font-semibold text-slate-500">No one found with that name.</p>') + addBtn;
+        }
+        function regOpenEdit(id) {
+            const m = members.find(x => String(x.id) === String(id)); if (!m) return;
+            let box = document.getElementById('reg-edit-modal');
+            if (!box) {
+                box = document.createElement('div'); box.id = 'reg-edit-modal';
+                box.className = 'fixed inset-0 z-50 bg-slate-900/60 flex items-end sm:items-center justify-center p-0 sm:p-4';
+                box.innerHTML = `<div class="bg-white rounded-t-3xl sm:rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-3 border border-slate-100">
+                    <h3 class="text-base font-black" style="color:#a67c00">Edit person</h3>
+                    <div><label class="block text-xs font-bold text-slate-700 mb-1">Full name</label><input id="reg-edit-name" type="text" class="w-full px-3 py-2.5 text-sm font-semibold bg-slate-50 border border-slate-200 rounded-xl" /></div>
+                    <div><label class="block text-xs font-bold text-slate-700 mb-1">Phone number</label><input id="reg-edit-phone" type="tel" class="w-full px-3 py-2.5 text-sm font-semibold bg-slate-50 border border-slate-200 rounded-xl" /></div>
+                    <div class="flex gap-2 pt-1"><button type="button" onclick="document.getElementById('reg-edit-modal').classList.add('hidden')" class="flex-1 text-xs font-bold px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600">Cancel</button><button type="button" id="reg-edit-save" class="flex-1 text-xs font-bold px-4 py-2.5 rounded-xl text-white" style="background:#b8891f">Save</button></div>
+                </div>`;
+                document.body.appendChild(box);
+            }
+            box.classList.remove('hidden');
+            document.getElementById('reg-edit-name').value = m.name || '';
+            document.getElementById('reg-edit-phone').value = (m.phone && m.phone !== 'No Phone') ? m.phone : '';
+            document.getElementById('reg-edit-save').onclick = () => {
+                const nm = document.getElementById('reg-edit-name').value.trim();
+                if (!nm) { showToast('Name cannot be empty.'); return; }
+                m.name = nm; m.phone = document.getElementById('reg-edit-phone').value.trim() || 'No Phone';
+                box.classList.add('hidden');
+                persistMemberToCloud(m);   // saves in the background so the desk stays fast
+                showToast('Updated ' + nm);
+                regRenderResults();
+            };
         }
         function regToggle(id, checked, el) {
             const svc = regCurrentService();
@@ -5525,9 +5578,11 @@ html[data-preview="1"] #app-navigation{top:calc(4rem + 36px)}
             if (!isAdmin && accessUser.role !== 'pastor') {
                 html += `<div class="${card}"><div class="space-y-1">` + (scope.length ? scope.map(m => `<div class="flex items-center justify-between border border-slate-200 rounded-xl px-3 py-2 text-xs"><span class="font-bold text-slate-800">${escapeHtml(m.name)}${callStatusIconHTML(m.id)}</span></div>`).join('') : '<p class="text-xs text-slate-400">No members have been assigned to your department yet.</p>') + `</div></div>`;
             }
-            html += `<div class="${card}"><div class="flex items-center justify-between gap-2"><h3 class="text-sm font-extrabold text-slate-900">Team chat</h3><button type="button" onclick="deleteAllTeamMessages()" class="admin-only ${isAdmin ? '' : 'hidden'} text-[11px] font-bold text-rose-700 bg-white border border-rose-200 rounded-lg px-2.5 py-1">Delete all chats</button></div><div id="team-people" class="flex flex-wrap gap-1"></div><div id="team-log" class="space-y-2 max-h-80 overflow-y-auto text-xs"></div><form onsubmit="sendTeamMessage(event)" class="flex gap-2"><input id="team-input" type="text" maxlength="1000" autocomplete="off" placeholder="Write a message. Use @ to mention someone" class="flex-1 px-3.5 py-2.5 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl"><button class="bg-indigo-600 text-white text-xs font-bold px-4 rounded-xl">Send</button></form></div>`;
-            html += `<div class="${card}"><h3 class="text-sm font-extrabold text-slate-900">Ask the records</h3><div id="chat-log" class="space-y-2 max-h-72 overflow-y-auto text-xs"></div><form onsubmit="askChat(event)" class="flex gap-2"><input id="chat-input" type="text" autocomplete="off" placeholder="e.g. how many in the red zone?" class="flex-1 px-3.5 py-2.5 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl"><button class="bg-indigo-600 text-white text-xs font-bold px-4 rounded-xl">Ask</button></form></div>`;
+            html += `<div class="grid grid-cols-2 gap-2"><button type="button" id="tab-team" onclick="showChatPane('team')" class="rounded-xl px-3 py-3 text-xs font-black border-2">&#128172; Team chat</button><button type="button" id="tab-ask" onclick="showChatPane('ask')" class="rounded-xl px-3 py-3 text-xs font-black border-2">&#128269; Ask the records</button></div>`;
+            html += `<div id="pane-team" class="${card}" style="border-top:4px solid #4f46e5"><div class="flex items-center justify-between gap-2"><h3 class="text-sm font-extrabold text-slate-900">Team chat</h3><span class="mr-auto text-[11px] text-slate-500">Messages to people. Everyone in the team sees them.</span><button type="button" onclick="deleteAllTeamMessages()" class="admin-only ${isAdmin ? '' : 'hidden'} text-[11px] font-bold text-rose-700 bg-white border border-rose-200 rounded-lg px-2.5 py-1">Delete all chats</button></div><div id="team-people" class="flex flex-wrap gap-1"></div><div id="team-log" class="space-y-2 max-h-80 overflow-y-auto text-xs"></div><div id="mention-list" class="hidden flex flex-wrap gap-1 p-2 bg-indigo-50 border border-indigo-200 rounded-xl"></div><form onsubmit="sendTeamMessage(event)" class="flex gap-2"><input id="team-input" oninput="mentionSuggest()" autocomplete="off" type="text" maxlength="1000" autocomplete="off" placeholder="Write a message. Use @ to mention someone" class="flex-1 px-3.5 py-2.5 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl"><button class="bg-indigo-600 text-white text-xs font-bold px-4 rounded-xl">Send</button></form></div>`;
+            html += `<div id="pane-ask" class="${card}" style="border-top:4px solid #c9a227"><h3 class="text-sm font-extrabold text-slate-900">Ask the records</h3><p class="text-[11px] text-slate-500">Private questions to the app about church records. Nobody receives these as messages.</p><div id="chat-log" class="space-y-2 max-h-72 overflow-y-auto text-xs"></div><form onsubmit="askChat(event)" class="flex gap-2"><input id="chat-input" type="text" autocomplete="off" placeholder="e.g. how many in the red zone?" class="flex-1 px-3.5 py-2.5 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl"><button class="bg-indigo-600 text-white text-xs font-bold px-4 rounded-xl">Ask</button></form></div>`;
             box.innerHTML = html;
+            showChatPane(chatPane);
             renderChat();
             loadTeamChat();
         }
@@ -5535,7 +5590,8 @@ function renderAccessPage() {
             const box = document.getElementById('access-body');
             if (!box || !isAdmin) return;
             const card = 'bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-2.5';
-            box.innerHTML = viewAsCardHTML(card) + renderAccessManager(card);
+            box.innerHTML = viewAsCardHTML(card) + signinCodesCardHTML(card) + renderAccessManager(card);
+            loadSigninCodes();
             presetAccessPerms('pastor');
             loadAccessList();
         }
@@ -5585,7 +5641,7 @@ function renderAccessPage() {
         }
         function renderAccessList() {
             const el = document.getElementById('access-list'); if (!el) return;
-            const rows = window.__accessRows || [];
+            const rows = (window.__accessRows || []).filter(r => !String(r.email || '').toLowerCase().endsWith(CODE_DOMAIN));
             const permLabel = r => {
                 const l = accessPermList(r);
                 if (r.role === 'registration') { const n = REG_PERM_LIST.filter(x => l.includes(x[0])).map(x => x[1].replace('Register ', '')); return 'Registration only: ' + (n.join(', ') || 'nothing'); }
@@ -5853,6 +5909,29 @@ function renderAccessPage() {
 
         // ---------- Special access sign-in: own password, stay signed in, reset link ----------
         const ACCESS_SESSION_KEY = 'kem_access_session_v1';
+        // White screen with the logo: hides all page jumping while signing in, until the data has finished loading
+        function kemCover(on) { if (on) document.documentElement.dataset.cover = '1'; else delete document.documentElement.dataset.cover; }
+        async function kemWaitReady() {
+            if (navigator.onLine === false) return;
+            try { await Promise.race([window.kemDataReady, new Promise(r => setTimeout(r, 12000))]); } catch (e) {}
+        }
+        // Registration desk keeps working with no internet: the phone remembers who is signed in, saves everything on the phone, and uploads it when a network is back
+        const OFFLINE_REG_KEY = 'kem_offline_reg_user_v1';
+        function kemSaveOfflineReg(row) {
+            try { if (row && row.role === 'registration') localStorage.setItem(OFFLINE_REG_KEY, JSON.stringify(row)); else localStorage.removeItem(OFFLINE_REG_KEY); } catch (e) {}
+        }
+        async function kemOfflineRegRestore() {
+            let row = null;
+            try { row = JSON.parse(localStorage.getItem(OFFLINE_REG_KEY) || 'null'); } catch (e) {}
+            if (!row || row.role !== 'registration' || isAdmin || accessUser) return false;
+            accessUser = row;
+            applyAdminUI();
+            try { renderAll(); } catch (e) {}
+            switchPrimaryView('registration');
+            showToast('Offline. Everything you register is saved on this phone and uploads when you are online.');
+            return true;
+        }
+        window.addEventListener('online', () => { try { if (isRegistrationUser()) { flushPendingOps(); pushAttTotalsToDb(); } } catch (e) {} });
         let kemAccessErr = '';
         // Small copy of the sign-in kept in a cookie. On iPhones the cookie is carried into the home-screen app when it is installed.
         function kemCookiePath() { return location.pathname.replace(/[^\/]*$/, '') || '/'; }
@@ -5863,7 +5942,7 @@ function renderAccessPage() {
             try { const m = document.cookie.match(/(?:^|; )kem_rt=([^;]*)/); return m ? decodeURIComponent(m[1]) : ''; } catch (e) { return ''; }
         }
         function removeAccessSession() {
-            try { localStorage.removeItem(ACCESS_SESSION_KEY); } catch (e) {}
+            try { localStorage.removeItem(ACCESS_SESSION_KEY); localStorage.removeItem('kem_offline_reg_user_v1'); } catch (e) {}
             try { document.cookie = 'kem_rt=; path=' + kemCookiePath() + '; max-age=0; SameSite=Lax'; } catch (e) {}
         }
         function saveAccessSession(sess) {
@@ -5884,6 +5963,8 @@ function renderAccessPage() {
             if (rowErr) { kemAccessErr = 'Signed in as ' + email + ', but the database refused to show your access (' + (rowErr.message || 'error') + '). The admin must run the access-permission SQL in Supabase.'; return false; }
             if (!row) { kemAccessErr = 'No access has been given to ' + email + '. Ask the admin to add this exact email in Give Access.'; await c.auth.signOut(); try { removeAccessSession(); } catch (e) {} return false; }
             accessUser = row;
+            kemSaveOfflineReg(row);
+            recordDevice(c, row);
             if (remember && sess) saveAccessSession(sess);
             watchAccessTokens(c);
             applyAdminUI();
@@ -5901,11 +5982,12 @@ function renderAccessPage() {
             try { raw = localStorage.getItem(ACCESS_SESSION_KEY); } catch (e) {}
             const cookieRt = raw ? '' : getAccessCookie();
             if (!raw && !cookieRt) return;
+            if (navigator.onLine === false && await kemOfflineRegRestore()) return;
             try {
                 // The database connection may still be starting: wait for it instead of giving up and asking for a password
                 let c = null;
                 for (let i = 0; i < 200 && !c; i++) { c = await getAdminAuthClient(); if (!c) await new Promise(r => setTimeout(r, 100)); }
-                if (!c) return;
+                if (!c) { await kemOfflineRegRestore(); return; }
                 const doRestore = () => cookieRt ? c.auth.refreshSession({ refresh_token: cookieRt }) : c.auth.setSession(JSON.parse(raw));
                 let res = await doRestore();
                 // A bad connection is not a bad sign-in: try again a few times before giving up
@@ -5925,10 +6007,130 @@ function renderAccessPage() {
                 saveAccessSession(data.session);   // keep the newest token so the next open still works
                 if (!(await finishAccessLogin(c, email, true, data.session))) { if (/^No access/.test(kemAccessErr)) removeAccessSession(); else if (kemAccessErr) showToast(kemAccessErr); }
             } catch (e) {
+                if (/fetch|network|load failed|timeout|offline/i.test(String((e && e.message) || '')) && await kemOfflineRegRestore()) return;
                 console.warn('Saved sign-in could not be restored:', e);
                 if (!(e && /invalid|expired|not found|revoked|already used/i.test(e.message || '')) && attempt < 8) { setTimeout(() => { if (!accessUser && !isAdmin) restoreAccessSession(attempt + 1); }, 4000); }
                 if (e && /invalid|expired|not found|revoked/i.test(e.message || '')) { try { removeAccessSession(); } catch (x) {} }
             }
+        }
+        // ---------- Sign-in codes (made by the admin, saved in Supabase) ----------
+        const CODE_DOMAIN = '@code.kem.app';
+        async function submitSigninCode() {
+            const input = document.getElementById('signin-code'), err = document.getElementById('signin-code-error'), btn = document.getElementById('signin-code-btn');
+            const fail = m => { err.textContent = m; err.classList.remove('hidden'); };
+            const code = String(input.value || '').toUpperCase().replace(/[\u2010-\u2015]/g, '-').replace(/\s+/g, '');
+            err.classList.add('hidden');
+            const cut = code.lastIndexOf('-');
+            if (cut < 1) return fail('Type the whole code, including the dashes.');
+            btn.disabled = true; btn.textContent = 'Signing in...';
+            try {
+                const c = await getAdminAuthClient();
+                if (!c) throw new Error('offline');
+                const email = code.slice(0, cut).toLowerCase() + CODE_DOMAIN;
+                const { data, error } = await c.auth.signInWithPassword({ email, password: code });
+                if (error || !data || !data.session) return fail(error && !/invalid|already been used|database error|granting user/i.test(error.message || '') ? 'Could not sign in: ' + error.message : 'That code is wrong or has already been used. Ask the admin for a new one.');
+                kemCover(true);   // white screen + logo until their own view is ready
+                if (!(await finishAccessLogin(c, email, true, data.session))) { kemCover(false); return fail('This code no longer has access. Ask the admin for a new one.'); }
+                input.value = '';
+                try { localStorage.removeItem('kem_signin_code_v1'); } catch (e) {}
+                try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+                await kemWaitReady();   // let the data finish loading before showing anything
+                closeAdminLogin();
+                showToast('Welcome ' + chatName(accessUser) + '. You are signed in on this device.');
+                switchPrimaryView(isRegistrationUser() ? 'registration' : 'people-follow-up');
+                await new Promise(r => setTimeout(r, 80));
+            } catch (e) { fail('Could not sign in. Check your internet and try again.'); }
+            finally { kemCover(false); btn.disabled = false; btn.textContent = 'Sign in'; }
+        }
+        // Tells the admin which devices are signed in with each code
+        async function deviceName() {
+            const ua = navigator.userAgent || '';
+            let model = '';
+            try { if (navigator.userAgentData) model = (await navigator.userAgentData.getHighEntropyValues(['model'])).model || ''; } catch (e) {}
+            const kind = /iPhone/.test(ua) ? 'iPhone' : /iPad/.test(ua) ? 'iPad' : /Android/.test(ua) ? 'Android' : /Windows/.test(ua) ? 'Windows computer' : /Mac/.test(ua) ? 'Mac' : /Linux/.test(ua) ? 'Linux computer' : 'Device';
+            const browser = /Edg/.test(ua) ? 'Edge' : /SamsungBrowser/.test(ua) ? 'Samsung Internet' : /OPR/.test(ua) ? 'Opera' : /Firefox|FxiOS/.test(ua) ? 'Firefox' : /Chrome|CriOS/.test(ua) ? 'Chrome' : /Safari/.test(ua) ? 'Safari' : 'Browser';
+            const app = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone ? 'installed app' : browser;
+            return kind + (model ? ' ' + model : '') + ', ' + app;
+        }
+        async function recordDevice(c, row) {
+            try {
+                if (!String((row && row.email) || '').toLowerCase().endsWith(CODE_DOMAIN)) return;
+                let id = '';
+                try { id = localStorage.getItem('kem_device_id') || ''; } catch (e) {}
+                if (!id) { id = Date.now().toString(36) + Math.random().toString(36).slice(2, 10); try { localStorage.setItem('kem_device_id', id); } catch (e) {} }
+                const { error } = await c.rpc('kem_seen_device', { p_device: id, p_label: await deviceName() });
+                if (error) console.warn('Device was not recorded:', error.message);
+            } catch (e) {}
+        }
+        function deviceLinesHTML(list) {
+            if (list === null) return '<p class="text-rose-600">Devices cannot be shown. Run the latest sign-in codes SQL file in Supabase.</p>';
+            if (!list.length) return '<p class="text-slate-400">No device has signed in yet.</p>';
+            const when = t => new Date(t).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+            return '<p class="font-black text-slate-700">Signed-in devices: ' + list.length + '</p>' + list.map(d => `<p class="text-slate-600">&#128241; ${escapeHtml(d.label)} &middot; first ${escapeHtml(when(d.first_seen))} &middot; last opened ${escapeHtml(when(d.last_seen))}</p>`).join('');
+        }
+        let signinCodes = [];
+        function codeAreas() { return [['pastor', 'Pastor'], ['finance', 'Finance editor']].concat(departments.map(d => ['dept:' + d, d])); }
+        function codeAreaLabel(a) { const f = codeAreas().find(x => x[0] === a); return f ? f[1] : String(a).replace(/^dept:/, ''); }
+        function signinCodesCardHTML(card) {
+            return `<div class="${card}"><h3 class="text-sm font-extrabold text-slate-900">Sign-in codes</h3>
+                <p class="text-xs text-slate-500">Send a person the link and their code. Each code works once. The name is what shows in Team chat.</p>
+                <button type="button" onclick="createAllCodes()" class="w-full bg-indigo-600 text-white text-xs font-bold rounded-xl py-2.5">Create missing codes (Pastor, Finance editor, every department)</button>
+                <form onsubmit="addCode(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs"><input id="code-name" required maxlength="40" placeholder="One name, e.g. Pst Jerry" class="px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl"><select id="code-area-pick" class="px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl">${codeAreas().map(x => `<option value="${escapeHtml(x[0])}">${escapeHtml(x[1])}</option>`).join('')}</select><button class="bg-slate-900 text-white font-bold rounded-xl py-2.5">Make a code</button></form>
+                <div id="code-list" class="space-y-1.5"></div></div>`;
+        }
+        async function loadSigninCodes() {
+            const el = document.getElementById('code-list'); if (!isAdmin || !el) return;
+            try {
+                const c = await ledgerClient();
+                const { data, error } = await c.from('church_signin_codes').select('*').order('created_at');
+                if (error) throw error;
+                signinCodes = data || [];
+                const dev = await c.from('church_devices').select('*').order('last_seen', { ascending: false });
+                const devicesFor = email => dev.error ? null : (dev.data || []).filter(d => d.email === email);
+                el.innerHTML = signinCodes.map((r, n) => `<div class="border border-slate-200 rounded-xl px-3 py-2 text-xs space-y-1.5"><div><b>${escapeHtml(r.name)}</b> &middot; ${escapeHtml(codeAreaLabel(r.area))}</div>${r.used_at ? '<div class="font-bold text-slate-500">Code used. It no longer works.</div>' : `<div class="font-mono font-black text-sm select-all break-all">${escapeHtml(r.code)}</div><div class="font-bold text-emerald-700">Not used yet</div>`}<div class="space-y-0.5">${deviceLinesHTML(devicesFor(r.email))}</div><div class="flex flex-wrap gap-3 font-bold">${r.used_at ? '' : `<button type="button" onclick="copyCodeInvite(${n})" class="text-indigo-600">Copy link and code</button>`}<button type="button" onclick="newCode(${n})" class="text-emerald-700">New code</button><button type="button" onclick="renameCode(${n})" class="text-slate-700">Change name</button><button type="button" onclick="removeCode(${n})" class="text-rose-600">Remove</button></div></div>`).join('') || '<p class="text-xs text-slate-400">No codes yet.</p>';
+            } catch (e) { el.innerHTML = '<p class="text-xs text-rose-600">Codes are not ready. Run the sign-in codes SQL file in Supabase once.</p>'; }
+        }
+        async function codeRpc(fn, args) {
+            const c = await ledgerClient();
+            const { error } = await c.rpc(fn, args);
+            if (error) throw error;
+        }
+        const codeFail = e => showToast('Could not do that: ' + ((e && e.message) || 'check your connection'));
+        async function addCode(ev) {
+            ev.preventDefault(); if (!isAdmin) return;
+            const name = document.getElementById('code-name').value.trim(), area = document.getElementById('code-area-pick').value;
+            if (!name) return;
+            try { await codeRpc('kem_create_code', { p_name: name, p_area: area }); document.getElementById('code-name').value = ''; showToast('Code made for ' + name); loadSigninCodes(); } catch (e) { codeFail(e); }
+        }
+        async function createAllCodes() {
+            if (!isAdmin) return;
+            try {
+                const c = await ledgerClient();
+                const { data, error } = await c.from('church_signin_codes').select('area');
+                if (error) throw error;
+                const have = new Set((data || []).map(r => r.area));
+                for (const a of codeAreas()) if (!have.has(a[0])) await codeRpc('kem_create_code', { p_name: a[1], p_area: a[0] });
+                showToast('Every area now has a code'); loadSigninCodes();
+            } catch (e) { codeFail(e); loadSigninCodes(); }
+        }
+        async function copyCodeInvite(n) {
+            const r = signinCodes[n]; if (!r) return;
+            const lab = codeAreaLabel(r.area), who = r.area === 'pastor' ? 'Pastoral' : (String(r.area).startsWith('dept:') ? lab + ' Department' : lab);
+            const text = 'Hello ' + r.name + ', open ' + appLinkBase() + '?for=' + encodeURIComponent(who) + ' (' + who + ' sign in) and type this sign-in code: ' + r.code;
+            try { await navigator.clipboard.writeText(text); showToast('Copied. Paste it into WhatsApp or SMS.'); } catch (e) { prompt('Copy this message:', text); }
+        }
+        async function newCode(n) {
+            const r = signinCodes[n]; if (!r || !isAdmin || !confirm('Make a new code for ' + r.name + '? Their old code and signed-in devices will stop working.')) return;
+            try { await codeRpc('kem_new_code', { p_code: r.code }); showToast('New code made for ' + r.name + '. Copy and send it.'); loadSigninCodes(); } catch (e) { codeFail(e); }
+        }
+        async function renameCode(n) {
+            const r = signinCodes[n]; if (!r || !isAdmin) return;
+            const name = (prompt('Name to show in Team chat:', r.name) || '').trim(); if (!name) return;
+            try { await codeRpc('kem_rename_code', { p_code: r.code, p_name: name }); loadSigninCodes(); loadAccessList(); } catch (e) { codeFail(e); }
+        }
+        async function removeCode(n) {
+            const r = signinCodes[n]; if (!r || !isAdmin || !confirm('Remove the code for ' + r.name + '? Anyone using it loses access.')) return;
+            try { await codeRpc('kem_remove_code', { p_code: r.code }); loadSigninCodes(); loadAccessList(); } catch (e) { codeFail(e); }
         }
         async function submitEmailCode() {
             const email = document.getElementById('admin-login-email').value.trim().toLowerCase();
@@ -6041,7 +6243,29 @@ function renderAccessPage() {
             return (title + ' ' + nm).trim() + (duties ? ' (' + duties + ')' : '');
         }
         function myEmail() { return isAdmin ? ADMIN_EMAIL : String((accessUser && accessUser.email) || '').toLowerCase(); }
-        function mentionHtml(t) { return escapeHtml(t).replace(/@([\w][\w.-]*)/g, '<span class="font-black text-indigo-600">@$1</span>'); }
+        let teamNames = [], chatPane = 'team';
+        function chatName(r) { return String((r && r.name) || '').trim() || String((r && r.email) || '').split('@')[0]; }
+        function mentionHtml(t) {
+            const esc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const known = teamNames.slice().sort((a, b) => b.length - a.length).map(n => esc(escapeHtml(n)));
+            const re = new RegExp('@(' + known.concat(['[\\w][\\w.-]*']).join('|') + ')', 'gi');
+            return escapeHtml(t).replace(re, '<span class="font-black text-indigo-600" style="background:#fff3c4;border-radius:4px;padding:0 3px">@$1</span>');
+        }
+        function showChatPane(which) {
+            chatPane = which;
+            ['team', 'ask'].forEach(k => {
+                const p = document.getElementById('pane-' + k), t = document.getElementById('tab-' + k), on = k === which;
+                if (p) p.classList.toggle('hidden', !on);
+                if (t) { const col = k === 'team' ? '#4f46e5' : '#a67c00'; t.style.background = on ? col : '#fff'; t.style.color = on ? '#fff' : col; t.style.borderColor = col; t.setAttribute('aria-pressed', on); }
+            });
+        }
+        function mentionSuggest() {
+            const i = document.getElementById('team-input'), box = document.getElementById('mention-list'); if (!i || !box) return;
+            const m = i.value.slice(0, i.selectionStart).match(/(?:^|\s)@([^@]{0,30})$/);
+            const found = m ? teamNames.filter(n => n.toLowerCase().includes(m[1].toLowerCase())).slice(0, 8) : [];
+            box.classList.toggle('hidden', !found.length);
+            box.innerHTML = found.map(n => `<button type="button" onclick="mentionPerson(this.textContent)" class="px-2.5 py-1.5 rounded-full bg-white border border-indigo-200 text-[11px] font-bold text-indigo-700">${escapeHtml(n)}</button>`).join('');
+        }
         // ---------- Chat alerts: thin red bar on top, red number on the Chat button, number on the app icon ----------
         function chatSeenKey() { return 'kem_chat_seen_' + myEmail(); }
         function chatGetSeen() { try { return localStorage.getItem(chatSeenKey()) || ''; } catch (e) { return ''; } }
@@ -6165,8 +6389,10 @@ function renderAccessPage() {
                 const ppl = document.getElementById('team-people');
                 if (ppl) {
                     const { data: people } = await c.from('church_access').select('*');
-                    const tags = [{ name: 'Admin', t: 'Admin' }].concat((people || []).map(r => ({ name: r.name || String(r.email).split('@')[0], t: accessTag(r) })));
-                    ppl.innerHTML = tags.map(x => `<button type="button" onclick="mentionPerson('${escapeHtml(String(x.name).split(' ')[0].replace(/'/g, ''))}')" class="px-2 py-1 rounded-full bg-slate-100 text-[11px] font-bold text-slate-700">${escapeHtml(x.t)}</button>`).join('');
+                    const tags = [{ name: 'Admin', t: 'Admin' }].concat((people || []).map(r => ({ name: chatName(r), t: chatName(r) })));
+                    teamNames = Array.from(new Set(tags.map(x => x.name)));
+                    renderTeamChat();
+                    ppl.innerHTML = tags.map(x => `<button type="button" onclick="mentionPerson(this.textContent)" class="px-2 py-1 rounded-full bg-slate-100 text-[11px] font-bold text-slate-700">${escapeHtml(x.t)}</button>`).join('');
                 }
             } catch (e) { log.innerHTML = '<p class="text-xs text-rose-600">Chat is not ready. Run the team chat SQL in Supabase first.</p>'; }
         }
@@ -6175,7 +6401,7 @@ function renderAccessPage() {
             const em = String(m.author_email || '').toLowerCase();
             if (em === String(ADMIN_EMAIL).toLowerCase()) return 'Admin';
             const r = teamPeopleByEmail[em];
-            return r ? accessTag(r) : (m.author_tag || 'Admin');
+            return r ? chatName(r) : (m.author_tag || 'Admin');
         }
         function renderTeamChat() {
             const log = document.getElementById('team-log'); if (!log) return;
@@ -6192,6 +6418,7 @@ function renderAccessPage() {
                 const { error } = await c.from('church_messages').insert({ body });
                 if (error) throw error;
                 input.value = '';
+                mentionSuggest();
                 loadTeamChat();
             } catch (e) { showToast('Message not sent. Check your connection.'); }
         }
@@ -6211,9 +6438,16 @@ function renderAccessPage() {
         }
         function mentionPerson(name) {
             const i = document.getElementById('team-input'); if (!i) return;
-            i.value += '@' + name + ' '; i.focus();
+            const at = i.selectionStart, before = i.value.slice(0, at), after = i.value.slice(at);
+            const typed = before.match(/(^|\s)@([^@]{0,30})$/);
+            const partial = typed && name.toLowerCase().includes(typed[2].toLowerCase());
+            const head = partial ? before.slice(0, before.length - typed[2].length - 1) : before + (before && !/\s$/.test(before) ? ' ' : '');
+            const next = head + '@' + name + ' ';
+            i.value = next + after; i.focus(); i.setSelectionRange(next.length, next.length);
+            const box = document.getElementById('mention-list'); if (box) box.classList.add('hidden');
         }
         function discussReport() {
+            chatPane = 'team';
             switchPrimaryView('special-access');
             setTimeout(() => {
                 const i = document.getElementById('team-input'); if (!i) return;
@@ -6733,13 +6967,49 @@ function renderAccessPage() {
             document.body.appendChild(w);
             document.getElementById('att-popup-view').onclick = () => openAttendanceView(sid);
         }
+        function closeMonthPopup() { const e = document.getElementById('month-popup'); if (e) { try { if (e._chart) e._chart.destroy(); } catch (x) {} e.remove(); } }
+        function openMonthPopup(label, ids) {
+            closeAttPopup(); closeMonthPopup();
+            const rows = (ids || []).map(id => services.find(x => String(x.id) === String(id))).filter(Boolean);
+            const w = document.createElement('div');
+            w.id = 'month-popup';
+            w.className = 'fixed inset-0 bg-slate-900/50 flex items-center justify-center p-4';
+            w.style.zIndex = '99997';
+            w.onclick = e => { if (e.target === w) closeMonthPopup(); };
+            w.innerHTML = `<div class="bg-white rounded-2xl shadow-xl p-5 w-full space-y-3" style="max-width:34rem">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-500 text-center">${escapeHtml(label || 'Month')}</p>
+                <p class="text-[11px] font-semibold text-slate-400 text-center">Tap a bar to see the service: first timers, new converts, present and absent</p>
+                <div style="overflow-x:auto"><div style="position:relative;height:240px;min-width:${Math.max(1, rows.length) * 70}px"><canvas id="month-chart"></canvas></div></div>
+                <button type="button" onclick="closeMonthPopup()" class="w-full text-xs font-bold text-slate-500 py-1.5">Close</button></div>`;
+            document.body.appendChild(w);
+            if (!window.Chart || !rows.length) return;
+            const short = s => { const d = new Date(s.service_date + 'T00:00:00'); return isNaN(d) ? s.service_date : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); };
+            const trend = rows.map((s, k) => { const tot = getServiceTotal(s), prev = k ? getServiceTotal(rows[k - 1]) : null; return { total: tot, delta: (prev && tot) ? tot - prev : null }; });
+            w._chart = new Chart(document.getElementById('month-chart'), {
+                type: 'bar',
+                data: { labels: rows.map(short), datasets: [{ data: trend.map(x => x.total), backgroundColor: 'rgba(79,70,229,0.85)', hoverBackgroundColor: 'rgba(67,56,202,1)', borderRadius: 8, barPercentage: 0.55, maxBarThickness: 56, categoryPercentage: 0.75 }] },
+                options: {
+                    responsive: true, maintainAspectRatio: false, events: ['click', 'mousemove'],
+                    onClick: (evt, els) => { if (els && els.length) openAttendanceView(rows[els[0].index].id); },
+                    onHover: (evt, els) => { try { evt.native.target.style.cursor = els && els.length ? 'pointer' : 'default'; } catch (e) {} },
+                    layout: { padding: { top: 40 } },
+                    plugins: { legend: { display: false }, tooltip: { enabled: false }, barTopLabels: { trend, empty: '' } },
+                    scales: { x: { grid: { display: false }, ticks: { font: { family: 'Inter', size: 11, weight: '600' }, color: '#475569' } }, y: { beginAtZero: true, grace: '12%', border: { display: false }, ticks: { display: false }, grid: { color: '#f1f5f9' } } }
+                },
+                plugins: [barTopLabelsPlugin]
+            });
+        }
         function openAttendanceView(sid) {
             const s = services.find(x => String(x.id) === String(sid)); if (!s) return;
             closeAttPopup();
             const { present, absent } = attendanceLists(s);
             const total = getServiceTotal(s);
             window.__attView = { service: s, present, absent, total };
-            const row = (m, i) => `<div class="flex items-center gap-2 border border-slate-100 rounded-lg px-3 py-1.5 text-xs"><span class="w-7 shrink-0 font-black text-slate-400">${i + 1}</span><span class="min-w-0 flex-1 font-bold text-slate-800 truncate">${escapeHtml(m.name)}</span><span class="shrink-0 text-slate-500">${escapeHtml(m.phone || '')}</span></div>`;
+            const row = (m, i) => `<div class="flex items-center gap-2 border border-slate-100 rounded-lg px-3 py-1.5 text-xs"><span class="w-7 shrink-0 font-black text-slate-400">${i + 1}</span><span class="min-w-0 flex-1 font-bold text-slate-800 truncate">${escapeHtml(m.name)}</span><span class="shrink-0">${getZoneBadgeHTML(m.computedZone || computeMemberHealth(m).zone)}</span><span class="shrink-0 text-slate-500">${escapeHtml(m.phone || '')}</span></div>`;
+            const sd = String(s.service_date).slice(0, 10);
+            const firstTimers = members.filter(m => m.member_category === 'FIRST_TIMER' && getFirstVisitDate(m) === sd).sort(memberRankCompare);
+            const converts = members.filter(m => m.member_category === 'NEW_CONVERT' && (String(m.salvation_date || '').slice(0, 10) === sd || getFirstVisitDate(m) === sd)).sort(memberRankCompare);
+            const sect = (title, color, arr) => `<p class="text-xs font-black uppercase tracking-wider ${color}">${title} (${arr.length})</p><div class="space-y-1">${arr.length ? arr.map(row).join('') : '<p class="text-xs text-slate-400">None.</p>'}</div>`;
             const note = total !== present.length ? `<p class="text-[11px] font-semibold text-amber-700">Total present counts the typed head count (${total}); ${present.length} names are listed below.</p>` : '';
             const w = document.createElement('div');
             w.id = 'att-view';
@@ -6753,7 +7023,9 @@ function renderAccessPage() {
                     <div class="flex gap-2"><button type="button" onclick="downloadAttendanceView('pdf')" class="flex-1 bg-slate-900 text-white text-xs font-bold py-2.5 rounded-xl">Download PDF</button><button type="button" onclick="downloadAttendanceView('xlsx')" class="flex-1 bg-white border border-slate-300 text-slate-800 text-xs font-bold py-2.5 rounded-xl">Download Excel</button></div>
                 </div>
                 <div class="p-3 space-y-3 overflow-y-auto flex-1">
-                    <p class="text-xs font-black uppercase tracking-wider text-emerald-800">Present (${present.length})</p>
+                    ${sect('First timers', 'text-indigo-800', firstTimers)}
+                    ${sect('New converts', 'text-amber-800', converts)}
+                    <p class="text-xs font-black uppercase tracking-wider text-emerald-800 pt-2">Present (${present.length})</p>
                     <div class="space-y-1">${present.length ? present.map(row).join('') : '<p class="text-xs text-slate-400">No names recorded as present.</p>'}</div>
                     <p class="text-xs font-black uppercase tracking-wider text-rose-800 pt-2">Absent (${absent.length})</p>
                     <div class="space-y-1">${absent.length ? absent.map(row).join('') : '<p class="text-xs text-slate-400">Nobody was absent.</p>'}</div>
@@ -6876,7 +7148,7 @@ function renderAccessPage() {
         try { localStorage.removeItem('kem_admin_auth_v1'); } catch (e) {}
         try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
         applyAdminUI();
-        handleAuthLink().then(() => { if (!accessUser) return restoreAccessSession(); }).catch(() => {}).then(() => { delete document.documentElement.dataset.pending; updateGate(); });
+        handleAuthLink().then(() => { if (!accessUser) return restoreAccessSession(); }).catch(() => {}).then(() => document.documentElement.dataset.pending ? kemWaitReady() : 0).then(() => { delete document.documentElement.dataset.pending; updateGate(); });
         setTimeout(() => { try { getAdminAuthClient().catch(() => {}); } catch (e) {} }, 1500);   // get the sign-in ready before anyone taps it
 
         function openAddServiceModal(defaultDay = 'Sunday') {
@@ -7058,6 +7330,7 @@ function renderAccessPage() {
         }
 
         function closeMemberModal() {
+            window.spPendingId = null;
             document.getElementById('member-modal').classList.add('hidden');
         }
 
@@ -7121,17 +7394,19 @@ function renderAccessPage() {
                     nc_stage: ncStage,
                     attendance: latestSrv && lastDate === latestSrv.service_date ? { [latestSrv.id]: true } : {}
                 };
-                if (isRegistrationUser()) {
+                if (isRegistrationUser() && !window.spPendingId) {
                     const rs = regCurrentService();
                     if (rs) {
                         newMember.attendance = { [rs.id]: { present: true, marked_by: getAttendanceAdminName(), marked_at: new Date().toISOString() } };
                         if (!lastDate) newMember.last_attended_date = rs.service_date;
                     }
                 }
+                if (window.spPendingId) newMember.attendance = {};
                 members.push(newMember);
+                if (window.spPendingId) { try { spMarkPresent(window.spPendingId, newMember.id); } catch (e) {} window.spPendingId = null; }
                 if (isRegistrationUser()) {
                     closeMemberModal();
-                    persistMemberToCloud(newMember);   // saves in the background so the desk stays fast
+                    persistMemberToCloud(newMember).then(ok => { if (!ok) showToast('Saved on this phone. It uploads when you are online.'); }).catch(() => {});   // saves in the background so the desk stays fast
                     regNoteAdded(newMember);
                     regAttQuery = ''; const rq = document.getElementById('reg-att-q'); if (rq) rq.value = '';
                 } else {
@@ -9564,10 +9839,10 @@ function renderAccessPage() {
 </script>
 <!-- Install the app: blinking button + how-to box -->
 <div id="install-wrap" class="hidden fixed right-3 bottom-40 md:bottom-5 z-50 flex items-center gap-1">
-    <button type="button" id="install-btn" onclick="kemInstallClick()" class="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white pl-1.5 pr-4 py-1.5 rounded-full shadow-xl border border-indigo-400">
+    <button type="button" id="install-btn" onclick="kemInstallClick()" class="flex items-center gap-2 text-white pl-1.5 pr-4 py-1.5 rounded-full shadow-xl border" style="background:#b8891f;border-color:#d4b24a">
         <span class="w-9 h-9 rounded-full bg-white flex items-center justify-center shrink-0"><img src="logo.png" alt="" class="w-7 h-7 object-contain"></span>
         <span class="text-xs font-black leading-tight text-left">Click to download<br><span class="font-semibold opacity-90">the app</span></span>
-        <svg viewBox="0 0 24 24" class="w-6 h-6 shrink-0" fill="none" stroke="#FBBF24" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 2px rgba(251,191,36,.6))"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+        <svg viewBox="0 0 24 24" class="w-6 h-6 shrink-0" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 2px rgba(166,124,0,.6))"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
     </button>
     <button type="button" onclick="kemInstallDismiss()" aria-label="Hide" class="w-6 h-6 rounded-full bg-slate-700/80 text-white text-xs font-black flex items-center justify-center">&times;</button>
 </div>
@@ -9578,7 +9853,7 @@ function renderAccessPage() {
             <h3 class="text-base font-black text-slate-900">Download the app</h3>
         </div>
         <div id="install-help-body" class="text-sm text-slate-700 space-y-2"></div>
-        <button type="button" onclick="kemInstallHelp(false)" class="w-full bg-indigo-600 text-white text-xs font-bold px-4 py-2.5 rounded-xl">OK</button>
+        <button type="button" onclick="kemInstallHelp(false)" class="w-full text-white text-xs font-bold px-4 py-2.5 rounded-xl" style="background:#b8891f">OK</button>
     </div>
 </div>
 <script>
@@ -9729,6 +10004,169 @@ function renderAccessPage() {
     new MutationObserver(function (list) {
         list.forEach(function (r) { r.addedNodes.forEach(scan); });
     }).observe(document.body, { childList: true, subtree: true });
+})();
+</script>
+
+<script id="kem-special-js">
+(function () {
+    var KEY = 'kem_special_services_v1', DIRTY = 'kem_special_dirty_v1';
+    var list = [], dirty = {}, st = {}, busy = false;
+    try { list = JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch (e) {}
+    try { dirty = JSON.parse(localStorage.getItem(DIRTY) || '{}') || {}; } catch (e) {}
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(list)); localStorage.setItem(DIRTY, JSON.stringify(dirty)); } catch (e) {} }
+    function esc(s) { return escapeHtml(String(s == null ? '' : s)); }
+    function active() { return list.filter(function (x) { return !x.deleted; }).sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); }); }
+    function byId(id) { return list.find(function (x) { return x.id === id; }); }
+    function isOn(sv, mid) { var e = sv && sv.present && sv.present[String(mid)]; return !!e && !e.off; }
+    function count(sv) { return Object.keys(sv.present || {}).filter(function (k) { return !sv.present[k].off; }).length; }
+    function zb(m) { try { return getZoneBadgeHTML(m.computedZone || computeMemberHealth(m).zone); } catch (e) { return ''; } }
+    function canMark() { return !!isAdmin || isRegistrationUser(); }
+    function defSel() { var t = todayStr(), a = active(); return ((a.find(function (x) { return x.date === t; }) || a[0]) || {}).id || ''; }
+    function merge(a, b) {
+        var o = Object.assign({}, a, { name: b.name || a.name, date: b.date || a.date, deleted: !!(a.deleted || b.deleted) }), p = {};
+        [a.present || {}, b.present || {}].forEach(function (m) { Object.keys(m).forEach(function (k) { var e = m[k]; if (!p[k] || String(e.at) > String(p[k].at)) p[k] = e; }); });
+        o.present = p; return o;
+    }
+    async function push(id) {
+        var c = await ledgerClient(); if (!c) throw new Error('offline');
+        var rid = 'special_' + id, local = byId(id); if (!local) return;
+        var r = await c.from('church_growth').select('*').eq('id', rid).maybeSingle();
+        if (r.error) throw r.error;
+        var m = r.data && r.data.data && r.data.data.id ? merge(r.data.data, local) : local;
+        list[list.indexOf(local)] = m;
+        var w = await c.from('church_growth').upsert({ id: rid, data: m, updated_at: new Date().toISOString() });
+        if (w.error) throw w.error;
+    }
+    async function pull() {
+        var c = await ledgerClient(); if (!c) return false;
+        var r = await c.from('church_growth').select('*').like('id', 'special_%');
+        if (r.error) throw r.error;
+        var ch = false;
+        (r.data || []).forEach(function (row) {
+            var d = row.data; if (!d || !d.id) return;
+            var i = list.findIndex(function (x) { return x.id === d.id; });
+            if (i < 0) { list.push(d); ch = true; return; }
+            var m = merge(list[i], d); if (JSON.stringify(m) !== JSON.stringify(list[i])) { list[i] = m; ch = true; }
+        });
+        return ch;
+    }
+    async function tick() {
+        if (busy || !(isAdmin || accessUser) || navigator.onLine === false) return;
+        busy = true;
+        try {
+            for (var id of Object.keys(dirty)) { await push(id); delete dirty[id]; save(); }
+            if (await pull()) { save(); refresh(); }
+        } catch (e) {}
+        busy = false;
+    }
+    function touch(id) { dirty[id] = 1; save(); setTimeout(tick, 50); }
+    function refresh() { try { spRender('spa'); spRenderReg(); spUpdateCard(); } catch (e) {} }
+
+    window.spUpdateCard = function () {
+        var a = active(), n = document.getElementById('stat-special-count'), s = document.getElementById('stat-special-sub');
+        if (n) n.textContent = a.length;
+        if (s) s.textContent = a.length ? a[0].name + ' \u2022 ' + count(a[0]) + ' present' : "Men's service, EEL, Keshas, conferences";
+    };
+    window.spMarkPresent = function (id, mid) {
+        var sv = byId(id); if (!sv) return;
+        sv.present = sv.present || {};
+        var by = ''; try { by = getAttendanceAdminName(); } catch (e) {}
+        sv.present[String(mid)] = { by: by, at: new Date().toISOString() };
+        touch(id);
+        Object.keys(st).forEach(function (p) { st[p].q = ''; var q = document.getElementById(p + '-q'); if (q) q.value = ''; render(p); });
+    };
+    function render(p) {
+        var box = document.getElementById(p + '-box'); if (!box) return;
+        var s = st[p] = st[p] || { sel: '', q: '' }, a = active();
+        if (!a.find(function (x) { return x.id === s.sel; })) s.sel = defSel();
+        if (!box.dataset.built) {
+            box.dataset.built = '1';
+            box.innerHTML = '<div class="space-y-2">' +
+                '<select id="' + p + '-sel" onchange="spPick(\'' + p + '\',this.value)" class="w-full px-3 py-2.5 text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl"></select>' +
+                '<input id="' + p + '-q" type="search" autocomplete="off" oninput="spQ(\'' + p + '\',this.value)" placeholder="Type a name..." class="w-full px-3 py-2.5 text-sm font-semibold bg-slate-50 border border-slate-300 rounded-xl">' +
+                '<p id="' + p + '-cnt" class="text-[11px] font-bold text-slate-600"></p>' +
+                '<div id="' + p + '-res" class="space-y-1"></div>' +
+                '<div id="' + p + '-list" class="space-y-1 pt-1"></div></div>';
+        }
+        var sel = document.getElementById(p + '-sel'), opts = a.map(function (x) { return '<option value="' + esc(x.id) + '">' + esc(x.name) + ' \u2022 ' + esc(x.date) + '</option>'; }).join('') || '<option value="">No special service yet</option>';
+        if (sel.dataset.o !== opts) { sel.innerHTML = opts; sel.dataset.o = opts; }
+        sel.value = s.sel;
+        var sv = byId(s.sel), cnt = document.getElementById(p + '-cnt'), res = document.getElementById(p + '-res'), lst = document.getElementById(p + '-list');
+        if (!sv) { cnt.textContent = ''; res.innerHTML = '<p class="text-xs text-slate-400">' + (isAdmin ? 'Add a special service above.' : 'No special service yet. Ask the admin to add one.') + '</p>'; lst.innerHTML = ''; return; }
+        cnt.textContent = count(sv) + ' present at ' + sv.name + ' (' + sv.date + ')';
+        var raw = String(s.q || '').trim().toLowerCase(), ok = canMark();
+        if (raw.length < 3) { res.innerHTML = '<p class="text-xs text-slate-400">' + (ok ? 'Start typing a name...' : '') + '</p>'; }
+        else {
+            var words = raw.split(/\s+/).filter(Boolean), digits = raw.replace(/\D/g, ''), found = [];
+            for (var i = 0; i < members.length && found.length < 30; i++) {
+                var m = members[i], nm = String(m.name || '').toLowerCase();
+                if (words.every(function (w) { return nm.indexOf(w) >= 0; }) || (digits.length >= 4 && String(m.phone || '').replace(/\D/g, '').indexOf(digits) >= 0)) found.push(m);
+            }
+            var cat = isRegistrationUser() ? regAddCategory() : (isAdmin ? 'FIRST_TIMER' : '');
+            var addBtn = (cat && ok) ? '<button type="button" onclick="spAdd(\'' + p + '\')" class="w-full text-white text-xs font-bold px-4 py-2.5 rounded-lg" style="background:#1e3a8a">Name not here? Add &ldquo;' + esc(String(s.q).trim()) + '&rdquo; as a first timer</button>' : '';
+            res.innerHTML = found.map(function (m) {
+                var on = isOn(sv, m.id);
+                return '<label class="flex items-center justify-between gap-3 rounded-lg px-3 py-2 cursor-pointer" style="border:1px solid ' + (on ? '#1e3a8a' : '#e2e8f0') + ';background:' + (on ? '#eef3fb' : '#fff') + '"><span class="min-w-0"><span class="block truncate text-sm font-extrabold text-slate-900">' + esc(m.name) + '</span><span class="block truncate text-[11px] text-slate-500">' + esc(m.phone || 'No phone listed') + (m.location ? ' \u2022 ' + esc(m.location) : '') + '</span></span><input type="checkbox" ' + (on ? 'checked ' : '') + (ok ? '' : 'disabled ') + 'onchange="spToggle(\'' + p + '\',\'' + esc(String(m.id)) + '\',this.checked)" class="h-5 w-5 shrink-0 rounded border-slate-300"></label>';
+            }).join('') + (found.length ? '' : '<p class="text-xs font-semibold text-slate-500">No one found with that name.</p>') + addBtn;
+        }
+        if (p === 'spa') {
+            var pres = members.filter(function (m) { return isOn(sv, m.id); });
+            lst.innerHTML = '<p class="text-xs font-black uppercase tracking-wider text-emerald-800 pt-2">Present (' + pres.length + ')</p>' + (pres.length ? pres.map(function (m, i) { return '<div class="flex items-center gap-2 border border-slate-100 rounded-lg px-3 py-1.5 text-xs"><span class="w-5 shrink-0 font-black text-slate-400">' + (i + 1) + '</span><span class="min-w-0 flex-1 font-bold text-slate-800 truncate">' + esc(m.name) + '</span><span class="shrink-0">' + zb(m) + '</span><span class="text-slate-500">' + esc(CATEGORY_LABELS[m.member_category] || '') + '</span></div>'; }).join('') : '<p class="text-xs text-slate-400">Nobody recorded yet.</p>');
+        } else lst.innerHTML = '';
+        if (p === 'spa') {
+            var abs = members.filter(function (m) { return !isOn(sv, m.id) && m.member_category !== 'REVIEW'; });
+            lst.innerHTML += '<details class="pt-2"><summary class="text-xs font-black uppercase tracking-wider text-rose-800 cursor-pointer">Missed this service (' + abs.length + ')</summary><div class="space-y-1 pt-1">' + (abs.length ? abs.map(function (m, i) { return '<div class="flex items-center gap-2 border border-slate-100 rounded-lg px-3 py-1.5 text-xs"><span class="w-5 shrink-0 font-black text-slate-400">' + (i + 1) + '</span><span class="min-w-0 flex-1 font-bold text-slate-800 truncate">' + esc(m.name) + '</span><span class="shrink-0">' + zb(m) + '</span><span class="text-slate-500">' + esc(m.phone && m.phone !== 'No Phone' ? m.phone : '') + '</span></div>'; }).join('') : '<p class="text-xs text-slate-400">Nobody missed it.</p>') + '</div></details>';
+        }
+    }
+    window.spRender = function (p) { if (p === 'spa' && activeTab !== 'specialservices') return; render(p); };
+    window.spPick = function (p, v) { st[p].sel = v; render(p); };
+    window.spQ = function (p, v) { st[p].q = v; render(p); };
+    window.spToggle = function (p, mid, on) {
+        if (!canMark()) return; var sv = byId(st[p].sel); if (!sv) return;
+        sv.present = sv.present || {};
+        var by = ''; try { by = getAttendanceAdminName(); } catch (e) {}
+        sv.present[String(mid)] = { by: by, at: new Date().toISOString(), off: !on };
+        touch(sv.id); render(p); spUpdateCard();
+    };
+    window.spAdd = function (p) {
+        var sv = byId(st[p].sel); if (!sv) return;
+        var cat = isRegistrationUser() ? regAddCategory() : 'FIRST_TIMER';
+        if (!cat) { showToast('You are not allowed to register new people.'); return; }
+        window.spPendingId = sv.id;
+        var nm = String(st[p].q || '').trim().replace(/\s+/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+        openAddMemberModal(cat, nm, '');
+    };
+    window.spCreate = function (e) {
+        e.preventDefault(); if (!isAdmin) return;
+        var name = document.getElementById('sp-name').value.trim(), date = document.getElementById('sp-date').value;
+        if (!name || !date) return;
+        var id = 'sp' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+        list.push({ id: id, name: name, date: date, present: {} });
+        st.spa = st.spa || { sel: '', q: '' }; st.spa.sel = id;
+        document.getElementById('sp-name').value = '';
+        touch(id); render('spa'); spUpdateCard(); showToast(name + ' added.');
+    };
+    window.spDelete = function () {
+        if (!isAdmin) return; var sv = byId((st.spa || {}).sel); if (!sv) return;
+        if (!confirm('Delete "' + sv.name + ' ' + sv.date + '" and everyone recorded in it?')) return;
+        sv.deleted = true; touch(sv.id); render('spa'); spUpdateCard();
+    };
+    window.spRenderReg = function () {
+        if (!isRegistrationUser()) return;
+        var body = document.getElementById('registration-body'); if (!body) return;
+        var card = document.getElementById('sp-reg-card');
+        if (!card) {
+            card = document.createElement('div'); card.id = 'sp-reg-card'; card.className = 'reg-card space-y-2';
+            card.innerHTML = '<h2 class="text-sm font-black" style="color:var(--mar)">Special services</h2><p class="text-[11px] font-semibold text-slate-500">Men\'s service, EEL, Keshas, conferences. This does not change health zones.</p><div id="spr-box"></div>';
+            body.appendChild(card);
+        }
+        card.style.display = (regAttOn() && active().length) ? '' : 'none';
+        render('spr');
+    };
+    var d = document.getElementById('sp-date'); if (d) d.value = todayStr();
+    window.addEventListener('online', tick);
+    setInterval(tick, 15000); setTimeout(tick, 3000);
+    setTimeout(function () { try { spUpdateCard(); } catch (e) {} }, 1500);
 })();
 </script>
 </body>
