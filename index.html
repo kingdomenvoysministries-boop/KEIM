@@ -5952,18 +5952,23 @@ function renderAccessPage() {
                 try { if (sess && (accessUser || isAdmin) && localStorage.getItem(ACCESS_SESSION_KEY)) saveAccessSession(sess); } catch (e) {}
             });
         }
-        async function finishAccessLogin(c, email, remember, sess) {
+        async function finishAccessLogin(c, email, remember, sess, linkFor) {
             kemAccessErr = '';
             let { data: row, error: rowErr } = await c.from('church_access').select('*').ilike('email', String(email || '').trim()).limit(1).maybeSingle();
             if (rowErr) { kemAccessErr = 'Signed in as ' + email + ', but the database refused to show your access (' + (rowErr.message || 'error') + '). The admin must run the access-permission SQL in Supabase.'; return false; }
             if (!row) { kemAccessErr = 'No access has been given to ' + email + '. Ask the admin to add this exact email in Give Access.'; await c.auth.signOut(); try { removeAccessSession(); } catch (e) {} return false; }
-            // A "Registration staff" code: they only get the registration screen, whatever role the database row carries
-            try {
-                if (String(row.email || '').toLowerCase().endsWith(CODE_DOMAIN)) {
-                    const cr = await c.from('church_signin_codes').select('area').ilike('email', String(row.email)).limit(1).maybeSingle();
-                    if (cr && cr.data && cr.data.area === 'registration') row = Object.assign({}, row, { role: 'registration', department: '', permissions: 'reg_member,reg_first_timer,reg_new_convert,reg_attendance,reg_v2' });
-                }
-            } catch (e) {}
+            // Leaders of the Registration department only get the registration screen (no Follow Up, no other tabs)
+            if (row && row.role === 'department_leader' && String(row.department || '').split(';').some(d => /registration/i.test(d.trim()))) {
+                row = Object.assign({}, row, { role: 'registration', department: '', permissions: 'reg_member,reg_first_timer,reg_new_convert,reg_attendance,reg_v2' });
+            }
+            // A sign-in link made for one group (Pastoral, or a department) only accepts codes made for that group
+            if (linkFor) {
+                const w = String(linkFor).trim().toLowerCase(), dm = w.match(/^(.*) department$/);
+                const okLink = w === 'pastoral' ? row.role === 'pastor'
+                    : dm ? (row.role === 'department_leader' && String(row.department || '').toLowerCase().split(';').map(x => x.trim()).includes(dm[1].trim()))
+                    : true;
+                if (!okLink) { kemAccessErr = 'This code is not for this sign-in link. Use the link you were sent for your own sign-in.'; await c.auth.signOut(); try { removeAccessSession(); } catch (e) {} return false; }
+            }
             accessUser = row;
             kemSaveOfflineReg(row);
             recordDevice(c, row);
@@ -6032,7 +6037,7 @@ function renderAccessPage() {
                 const { data, error } = await c.auth.signInWithPassword({ email, password: code });
                 if (error || !data || !data.session) return fail(error && !/invalid|already been used|database error|granting user/i.test(error.message || '') ? 'Could not sign in: ' + error.message : 'That code is wrong or has already been used. Ask the admin for a new one.');
                 kemCover(true);   // white screen + logo until their own view is ready
-                if (!(await finishAccessLogin(c, email, true, data.session))) { kemCover(false); return fail('This code no longer has access. Ask the admin for a new one.'); }
+                if (!(await finishAccessLogin(c, email, true, data.session, (new URLSearchParams(location.search).get('for') || '').trim()))) { kemCover(false); return fail(/not for this sign-in link/.test(kemAccessErr || '') ? kemAccessErr : 'This code no longer has access. Ask the admin for a new one.'); }
                 input.value = '';
                 try { localStorage.removeItem('kem_signin_code_v1'); } catch (e) {}
                 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
@@ -6071,7 +6076,7 @@ function renderAccessPage() {
             return '<p class="font-black text-slate-700">Signed-in devices: ' + list.length + '</p>' + list.map(d => `<p class="text-slate-600">&#128241; ${escapeHtml(d.label)} &middot; first ${escapeHtml(when(d.first_seen))} &middot; last opened ${escapeHtml(when(d.last_seen))}</p>`).join('');
         }
         let signinCodes = [];
-        function codeAreas() { return [['pastor', 'Pastor'], ['finance', 'Finance editor'], ['registration', 'Registration staff']].concat(departments.map(d => ['dept:' + d, d])); }
+        function codeAreas() { return [['pastor', 'Pastor'], ['finance', 'Finance editor']].concat(departments.map(d => ['dept:' + d, d])); }
         function codeAreaLabel(a) { const f = codeAreas().find(x => x[0] === a); return f ? f[1] : String(a).replace(/^dept:/, ''); }
         function signinCodesCardHTML(card) {
             return `<div class="${card}"><h3 class="text-sm font-extrabold text-slate-900">Sign-in codes</h3>
@@ -6111,7 +6116,7 @@ function renderAccessPage() {
                 const { data, error } = await c.from('church_signin_codes').select('area');
                 if (error) throw error;
                 const have = new Set((data || []).map(r => r.area));
-                for (const a of codeAreas()) if (a[0] !== 'registration' && !have.has(a[0])) await codeRpc('kem_create_code', { p_name: a[1], p_area: a[0] });
+                for (const a of codeAreas()) if (!have.has(a[0])) await codeRpc('kem_create_code', { p_name: a[1], p_area: a[0] });
                 showToast('Every area now has a code'); loadSigninCodes();
             } catch (e) { codeFail(e); loadSigninCodes(); }
         }
@@ -7006,12 +7011,12 @@ function renderAccessPage() {
             closeAttPopup();
             const { present, absent } = attendanceLists(s);
             const total = getServiceTotal(s);
-            window.__attView = { service: s, present, absent, total };
+            window.__attView = { service: s, present, absent, total, firstTimers: [], converts: [] };
             const row = (m, i) => `<div class="flex items-center gap-2 border border-slate-100 rounded-lg px-3 py-1.5 text-xs"><span class="w-7 shrink-0 font-black text-slate-400">${i + 1}</span><span class="min-w-0 flex-1 font-bold text-slate-800 truncate">${escapeHtml(m.name)}</span><span class="shrink-0">${getZoneBadgeHTML(m.computedZone || computeMemberHealth(m).zone)}</span><span class="shrink-0 text-slate-500">${escapeHtml(m.phone || '')}</span></div>`;
             const sd = String(s.service_date).slice(0, 10);
             const firstTimers = members.filter(m => m.member_category === 'FIRST_TIMER' && getFirstVisitDate(m) === sd).sort(memberRankCompare);
             const converts = members.filter(m => m.member_category === 'NEW_CONVERT' && (String(m.salvation_date || '').slice(0, 10) === sd || getFirstVisitDate(m) === sd)).sort(memberRankCompare);
-            const sect = (title, color, arr) => `<p class="text-xs font-black uppercase tracking-wider ${color}">${title} (${arr.length})</p><div class="space-y-1">${arr.length ? arr.map(row).join('') : '<p class="text-xs text-slate-400">None.</p>'}</div>`;
+            window.__attView.firstTimers = firstTimers; window.__attView.converts = converts;
             const w = document.createElement('div');
             w.id = 'att-view';
             w.className = 'fixed inset-0 bg-slate-900/60 flex items-end sm:items-center justify-center p-3';
@@ -7020,12 +7025,26 @@ function renderAccessPage() {
                 <div class="p-4 bg-white border-b border-slate-200 space-y-3">
                     <div class="flex items-start justify-between gap-3"><div><h3 class="text-sm font-black text-slate-900">Attendance &bull; ${escapeHtml(s.day_of_week || 'Service')}</h3><p class="text-xs text-slate-500">${escapeHtml(formatReportDate(s.service_date))}</p></div><button type="button" onclick="closeAttPopup()" class="text-slate-500 text-lg font-black leading-none px-2">&times;</button></div>
                     <div class="grid grid-cols-2 gap-2"><button type="button" onclick="attGroupOptions('present')" class="text-left rounded-xl bg-emerald-50 border border-emerald-200 p-2.5"><p class="text-[10px] font-black uppercase tracking-wider text-emerald-800">Total present</p><p class="text-xl font-black text-slate-900">${total}</p></button><button type="button" onclick="attGroupOptions('absent')" class="text-left rounded-xl bg-rose-50 border border-rose-200 p-2.5"><p class="text-[10px] font-black uppercase tracking-wider text-rose-800">Total absent</p><p class="text-xl font-black text-slate-900">${absent.length}</p></button></div>
+                    <div class="grid grid-cols-2 gap-2"><button type="button" onclick="attShowNames('first')" class="text-left rounded-xl bg-indigo-50 border border-indigo-200 p-2.5"><p class="text-[10px] font-black uppercase tracking-wider text-indigo-800">First timers</p><p class="text-xl font-black text-slate-900">${firstTimers.length}</p></button><button type="button" onclick="attShowNames('converts')" class="text-left rounded-xl bg-amber-50 border border-amber-200 p-2.5"><p class="text-[10px] font-black uppercase tracking-wider text-amber-800">New converts</p><p class="text-xl font-black text-slate-900">${converts.length}</p></button></div>
                     <div class="flex gap-2"><button type="button" onclick="downloadAttendanceView('pdf')" class="flex-1 bg-slate-900 text-white text-xs font-bold py-2.5 rounded-xl">Download PDF</button><button type="button" onclick="downloadAttendanceView('xlsx')" class="flex-1 bg-white border border-slate-300 text-slate-800 text-xs font-bold py-2.5 rounded-xl">Download Excel</button></div>
                 </div>
-                <div class="p-3 space-y-3 overflow-y-auto flex-1">
-                    ${sect('First timers', 'text-indigo-800', firstTimers)}
-                    ${sect('New converts', 'text-amber-800', converts)}
-                </div></div>`;
+                </div>`;
+            document.body.appendChild(w);
+        }
+        // Opens a scrollable list of names: present, absent, first timers or new converts
+        function attShowNames(which) {
+            const v = window.__attView; if (!v) return;
+            const o = document.getElementById('att-opt'); if (o) o.remove();
+            const old = document.getElementById('att-names'); if (old) old.remove();
+            const map = { present: ['Present', v.present], absent: ['Absent', v.absent], first: ['First timers', v.firstTimers], converts: ['New converts', v.converts] };
+            const [title, arr] = map[which] || ['Names', []];
+            const row = (m, i) => `<div class="flex items-center gap-2 border border-slate-100 rounded-lg px-3 py-1.5 text-xs"><span class="w-7 shrink-0 font-black text-slate-400">${i + 1}</span><span class="min-w-0 flex-1 font-bold text-slate-800 truncate">${escapeHtml(m.name)}</span><span class="shrink-0">${getZoneBadgeHTML(m.computedZone || computeMemberHealth(m).zone)}</span><span class="shrink-0 text-slate-500">${escapeHtml(m.phone || '')}</span></div>`;
+            const w = document.createElement('div');
+            w.id = 'att-names';
+            w.className = 'fixed inset-0 bg-slate-900/60 flex items-end sm:items-center justify-center p-3';
+            w.style.zIndex = '100000';
+            w.onclick = e => { if (e.target === w) w.remove(); };
+            w.innerHTML = `<div class="bg-white w-full max-w-lg max-h-[85vh] rounded-2xl shadow-xl flex flex-col overflow-hidden"><div class="flex items-start justify-between gap-3 px-4 py-3 border-b border-slate-200"><div><h3 class="text-sm font-black text-slate-900">${escapeHtml(title)} (${arr.length})</h3><p class="text-xs text-slate-500">${escapeHtml(v.service.day_of_week || 'Service')} &bull; ${escapeHtml(formatReportDate(v.service.service_date))}</p></div><button type="button" onclick="document.getElementById('att-names').remove()" class="text-slate-500 text-lg font-black leading-none px-2">&times;</button></div><div class="p-3 space-y-1 overflow-y-auto flex-1">${arr.length ? arr.map(row).join('') : '<p class="text-xs text-slate-400 py-2">No names.</p>'}</div></div>`;
             document.body.appendChild(w);
         }
         async function downloadAttendanceView(fmt) {
@@ -9467,15 +9486,31 @@ function renderAccessPage() {
             d.setDate(d.getDate() - d.getDay());
             return rpDateStr(d);
         }
+        function rpMondayOf(str) {
+            const d = rpParse(str);
+            d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+            return rpDateStr(d);
+        }
         function getReportWeekOptions() {
-            const first = rpWeekStartOf(CHART_START_DATE);
+            // A report week runs Monday to Sunday, so it always includes the most recent Sunday service.
+            // The newest report changes on Monday morning (never on Sunday evening); earlier weeks stay stored in this list.
+            const first = rpMondayOf(CHART_START_DATE);
             const list = [];
-            // Reports are for the week that has already ended (Sunday to Saturday), made on Monday: the week in progress is not listed
-            const lastEnded = rpAddDays(rpWeekStartOf(todayStr()), -7);
+            const lastEnded = rpAddDays(rpMondayOf(todayStr()), -7);
             let s = lastEnded;
             while (s >= first && list.length < 104) { list.push(s); s = rpAddDays(s, -7); }
             return list.length ? list : [lastEnded];
         }
+        // Refresh the report by itself when the date changes (e.g. the app stays open over the weekend) or when the app is opened again
+        let reportDayShown = todayStr();
+        function refreshReportIfNewDay() {
+            const t = todayStr();
+            if (t === reportDayShown) return;
+            reportDayShown = t; reportWeekPicked = false;
+            try { if (activePrimaryView === 'reports') renderWeeklyReport(); } catch (e) {}
+        }
+        setInterval(refreshReportIfNewDay, 60000);
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshReportIfNewDay(); });
         let reportWeekPicked = false;
         function setReportWeek(v) {
             reportWeekPicked = true;
@@ -10090,6 +10125,7 @@ function renderAccessPage() {
         w.innerHTML = '<div class="bg-white rounded-2xl shadow-xl p-5 w-full max-w-xs space-y-3 text-center">' +
             '<p class="text-xs font-bold uppercase tracking-wider text-slate-500">' + esc(v.service.day_of_week || 'Service') + ' &bull; ' + esc(formatReportDate(v.service.service_date)) + '</p>' +
             '<p class="text-lg font-black text-slate-900">' + (which === 'present' ? 'Present' : 'Absent') + ' (' + arr.length + ')</p>' +
+            '<button type="button" onclick="attShowNames(\'' + which + '\')" class="w-full bg-white border border-slate-300 text-slate-800 text-xs font-bold py-2.5 rounded-xl">See names</button>' +
             '<button type="button" onclick="attGroupPdf(\'' + which + '\')" class="w-full bg-slate-900 text-white text-xs font-bold py-2.5 rounded-xl">Download PDF</button>' +
             '<button type="button" onclick="attFuOpen(\'' + which + '\')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 rounded-xl">Make follow-up</button>' +
             '<button type="button" onclick="document.getElementById(\'att-opt\').remove()" class="w-full text-xs font-bold text-slate-500 py-1.5">Close</button></div>';
