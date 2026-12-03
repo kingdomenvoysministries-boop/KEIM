@@ -192,6 +192,7 @@
         html:not([data-admin="1"]):not([data-leader="1"]) #primary-view-church-life button[onclick*="remove" i],
         html:not([data-admin="1"]) #primary-view-financial-vault button[onclick*="remove" i],
         html:not([data-admin="1"]) #primary-view-financial-vault button[onclick*="renew" i] { display: none !important; }
+        html[data-fin="1"] #primary-view-financial-vault #partner-enrollment-form { display: grid !important; }
         #church-life-child-nav, #financial-vault-child-nav { display: none !important; }
         #dept-detail-head button[onclick="closeDepartment()"] { display: none; }
     </style>
@@ -1103,7 +1104,7 @@ html[data-preview="1"] #app-navigation{top:calc(4rem + 36px)}
             </div>
 <div id="income-sec-partner" class="income-sec hidden space-y-4">
                 <h3 class="income-title flex items-center gap-2.5 text-lg font-extrabold text-slate-900">Partner Program</h3>
-                <article class="admin-only hidden bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+                <article class="admin-only fin-ok hidden bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm">
                     <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
                         <i data-lucide="heart-handshake" class="w-5 h-5"></i>
                     </div>
@@ -2449,10 +2450,11 @@ html[data-preview="1"] #app-navigation{top:calc(4rem + 36px)}
             const byMonth = {};
             st.forEach(t => { const k = String(t.service.service_date).slice(0, 7); (byMonth[k] = byMonth[k] || []).push(t); });
             const monthKeys = Object.keys(byMonth).sort();
-            // A month only collapses into its average once the NEXT month's first service has attendance recorded,
-            // so November stays as separate bars until the first Sunday of December is in, and so on every month.
-            if (monthKeys.length) { curMonth = monthKeys[monthKeys.length - 1]; curYear = curMonth.slice(0, 4); }
-            const pastKeys = monthKeys.filter(k => k < curMonth);
+            // A month is finished when the calendar month is over, OR when its last service day (last Sunday / last Wednesday) has passed and been recorded
+            const wd = serviceList.length ? new Date(String(serviceList[0].service_date).slice(0, 10) + 'T00:00:00').getDay() : 0;
+            const lastServiceDayOf = k => { const d = new Date(+k.slice(0, 4), +k.slice(5, 7), 0); while (d.getDay() !== wd) d.setDate(d.getDate() - 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+            const monthDone = k => k < curMonth || (k === curMonth && lastServiceDayOf(k) <= referenceDateStr && byMonth[k].some(t => String(t.service.service_date).slice(0, 10) === lastServiceDayOf(k)));
+            const pastKeys = monthKeys.filter(monthDone);
             const dayLabel = s => {
                 const d = new Date(s.service_date + 'T00:00:00');
                 return isNaN(d) ? s.service_date : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
@@ -2468,12 +2470,13 @@ html[data-preview="1"] #app-navigation{top:calc(4rem + 36px)}
                     delta: prevAvg === null ? null : avg - prevAvg
                 });
                 prevAvg = avg;
-                if (idx === pastKeys.length - 1) {
+                // The last service of the finished month stays out as its own bar only until the new month's first service is recorded
+                if (idx === pastKeys.length - 1 && !monthKeys.some(x => x > k && x <= curMonth)) {
                     const last = arr[arr.length - 1];
                     trend.push({ label: dayLabel(last.service), total: last.total, delta: last.delta, sid: last.service.id });
                 }
             });
-            monthKeys.filter(k => k >= curMonth).forEach(k => byMonth[k].forEach(t => {
+            monthKeys.filter(k => !pastKeys.includes(k)).forEach(k => byMonth[k].forEach(t => {
                 trend.push({ label: dayLabel(t.service), total: t.total, delta: t.delta, sid: t.service.id });
             }));
             const labels = trend.map(t => t.label);
@@ -4849,8 +4852,9 @@ html[data-preview="1"] #app-navigation{top:calc(4rem + 36px)}
         }
         function applyAdminUI() {
             try { updateGate(); } catch (e) {}
-            document.querySelectorAll('.admin-only').forEach(el => el.classList.toggle('hidden', !(isAdmin || (el.classList.contains('pastor-ok') && accessUser && accessUser.role === 'pastor') || (el.classList.contains('leader-ok') && accessUser && accessUser.role === 'department_leader'))));
+            document.querySelectorAll('.admin-only').forEach(el => el.classList.toggle('hidden', !(isAdmin || (el.classList.contains('pastor-ok') && accessUser && accessUser.role === 'pastor') || (el.classList.contains('leader-ok') && accessUser && accessUser.role === 'department_leader') || (el.classList.contains('fin-ok') && ldgCanWrite()))));
             document.documentElement.dataset.admin = isAdmin ? '1' : '';
+            document.documentElement.dataset.fin = ldgCanWrite() ? '1' : '';
             document.documentElement.dataset.leader = (!isAdmin && accessUser && accessUser.role === 'department_leader') ? '1' : '';
             try { renderDepartments(); } catch (e) {}
             const projHeading = document.getElementById('project-heading'); if (projHeading) projHeading.textContent = isAdmin ? 'Manage projects' : 'Projects';
@@ -5085,16 +5089,23 @@ html[data-preview="1"] #app-navigation{top:calc(4rem + 36px)}
             button.disabled = true;
             button.textContent = 'Submitting…';
             try {
-                const { error } = await window.supabaseClient.rpc('register_church_partner', {
-                    p_name: name,
-                    p_phone: phone
-                });
-                if (error) throw error;
+                const clients = [];
+                try { if (isAdmin || accessUser) { const ac = adminAuthClient || await getAdminAuthClient(); if (ac) clients.push(ac); } } catch (e) {}
+                clients.push(window.supabaseClient);
+                let lastErr = null, ok = false;
+                for (const c of clients) {
+                    try {
+                        const { error } = await c.rpc('register_church_partner', { p_name: name, p_phone: phone });
+                        if (error) throw error;
+                        ok = true; break;
+                    } catch (e) { lastErr = e; }
+                }
+                if (!ok) throw lastErr || new Error('Sign-up unavailable');
                 form.reset();
                 status.textContent = 'Registration received.';
-                if (isAdmin) await loadPartnerRecords();
+                if (canFin()) await loadPartnerRecords();
             } catch (error) {
-                status.textContent = 'Registration failed.';
+                status.textContent = 'Registration failed: ' + ((error && error.message) || 'unknown error') + '.';
                 console.warn('Partner registration failed:', error);
             } finally {
                 button.disabled = false;
@@ -7018,16 +7029,17 @@ function renderAccessPage() {
             w.innerHTML = `<div class="bg-slate-50 w-full max-w-lg max-h-[90vh] rounded-2xl shadow-xl flex flex-col overflow-hidden">
                 <div class="p-4 bg-white border-b border-slate-200 space-y-3">
                     <div class="flex items-start justify-between gap-3"><div><h3 class="text-sm font-black text-slate-900">Attendance &bull; ${escapeHtml(s.day_of_week || 'Service')}</h3><p class="text-xs text-slate-500">${escapeHtml(formatReportDate(s.service_date))}</p></div><button type="button" onclick="closeAttPopup()" class="text-slate-500 text-lg font-black leading-none px-2">&times;</button></div>
-                    <div class="grid grid-cols-2 gap-2"><div class="rounded-xl bg-emerald-50 border border-emerald-200 p-2.5"><p class="text-[10px] font-black uppercase tracking-wider text-emerald-800">Total present</p><p class="text-xl font-black text-slate-900">${total}</p></div><div class="rounded-xl bg-rose-50 border border-rose-200 p-2.5"><p class="text-[10px] font-black uppercase tracking-wider text-rose-800">Total absent</p><p class="text-xl font-black text-slate-900">${absent.length}</p></div></div>
+                    <div class="grid grid-cols-2 gap-2"><button type="button" onclick="attGroupOptions('present')" class="text-left rounded-xl bg-emerald-50 border border-emerald-200 p-2.5"><p class="text-[10px] font-black uppercase tracking-wider text-emerald-800">Total present</p><p class="text-xl font-black text-slate-900">${total}</p><p class="text-[10px] font-bold text-emerald-800">Tap: PDF / follow-up</p></button><button type="button" onclick="attGroupOptions('absent')" class="text-left rounded-xl bg-rose-50 border border-rose-200 p-2.5"><p class="text-[10px] font-black uppercase tracking-wider text-rose-800">Total absent</p><p class="text-xl font-black text-slate-900">${absent.length}</p><p class="text-[10px] font-bold text-rose-800">Tap: PDF / follow-up</p></button></div>
                     ${note}
+                    <div id="att-fu-report">${window.attFuReportHTML ? attFuReportHTML(s.id, present, absent) : ''}</div>
                     <div class="flex gap-2"><button type="button" onclick="downloadAttendanceView('pdf')" class="flex-1 bg-slate-900 text-white text-xs font-bold py-2.5 rounded-xl">Download PDF</button><button type="button" onclick="downloadAttendanceView('xlsx')" class="flex-1 bg-white border border-slate-300 text-slate-800 text-xs font-bold py-2.5 rounded-xl">Download Excel</button></div>
                 </div>
                 <div class="p-3 space-y-3 overflow-y-auto flex-1">
                     ${sect('First timers', 'text-indigo-800', firstTimers)}
                     ${sect('New converts', 'text-amber-800', converts)}
-                    <p class="text-xs font-black uppercase tracking-wider text-emerald-800 pt-2">Present (${present.length})</p>
+                    <div class="flex items-center justify-between gap-2 pt-2"><p class="text-xs font-black uppercase tracking-wider text-emerald-800">Present (${present.length})</p><button type="button" onclick="attGroupOptions('present')" class="shrink-0 text-[11px] font-black text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-1">PDF / Follow-up &rsaquo;</button></div>
                     <div class="space-y-1">${present.length ? present.map(row).join('') : '<p class="text-xs text-slate-400">No names recorded as present.</p>'}</div>
-                    <p class="text-xs font-black uppercase tracking-wider text-rose-800 pt-2">Absent (${absent.length})</p>
+                    <div class="flex items-center justify-between gap-2 pt-2"><p class="text-xs font-black uppercase tracking-wider text-rose-800">Absent (${absent.length})</p><button type="button" onclick="attGroupOptions('absent')" class="shrink-0 text-[11px] font-black text-rose-800 bg-rose-50 border border-rose-200 rounded-lg px-2.5 py-1">PDF / Follow-up &rsaquo;</button></div>
                     <div class="space-y-1">${absent.length ? absent.map(row).join('') : '<p class="text-xs text-slate-400">Nobody was absent.</p>'}</div>
                 </div></div>`;
             document.body.appendChild(w);
@@ -9675,7 +9687,7 @@ function renderAccessPage() {
             if (Date.now() - incidentsLoadedAt > 60000) { incidentsLoadedAt = Date.now(); loadIncidents(); }
 
             const secIcons = { 'Attendance report': 'users', 'Income report': 'banknote', 'Bills and expenditure report': 'receipt', 'Projects report': 'folder', 'Staff report': 'briefcase-business', 'Departmental report': 'layers', 'Calls report': 'phone-call', 'Growth targets report': 'trending-up', 'Incidents report': 'alert-triangle' };
-            const section = (title, lines) => `<section class="break-inside-avoid mb-3 bg-white border border-slate-200 rounded-2xl p-4 shadow-sm"><h3 class="flex items-center gap-2 text-sm font-extrabold text-slate-900 pb-2 mb-2 border-b border-slate-100"><i data-lucide="${secIcons[title] || 'file-text'}" class="w-4 h-4 text-slate-400"></i>${title}</h3><div class="space-y-0.5">${lines.length ? lines.map(t => { if (t === '') return '<div class="h-1.5"></div>'; const i = String(t).indexOf(': '); const lab = i > 0 && i < 46 ? String(t).slice(0, i + 1) : '', val = lab ? String(t).slice(i + 2) : String(t); const v = esc(val).replace(/(increased by )(\d+)/g, '$1<span class="font-bold text-emerald-600 text-[10px]">$2</span>').replace(/(reduced by )(\d+)/g, '$1<span class="font-bold text-rose-600 text-[10px]">$2</span>'); return `<p class="flex items-start gap-1.5 text-[12px] leading-snug text-slate-700"><span class="w-1 h-1 rounded-full bg-slate-400 mt-[6px] shrink-0" aria-hidden="true"></span><span class="min-w-0">${lab ? `<span class="font-semibold text-slate-900">${esc(lab)}</span> ` : ''}${v}</span></p>`; }).join('') : '<p class="text-xs text-slate-400">N/A</p>'}</div></section>`;
+            const section = (title, lines) => `<section class="break-inside-avoid mb-3 bg-white border border-slate-200 rounded-2xl p-4 shadow-sm"><h3 class="flex items-center gap-2 text-sm font-extrabold text-slate-900 pb-2 mb-2 border-b border-slate-100"><i data-lucide="${secIcons[title] || 'file-text'}" class="w-4 h-4 text-slate-400"></i>${title}</h3><div class="space-y-0.5">${lines.length ? lines.map(t => { if (t === '') return '<div class="h-1.5"></div>'; const i = String(t).indexOf(': '); const lab = i > 0 && i < 46 ? String(t).slice(0, i + 1) : '', val = lab ? String(t).slice(i + 2) : String(t); const v = esc(val).replace(/(increased by )(\d+)/g, '$1<span class="font-bold text-emerald-600">$2</span>').replace(/(reduced by )(\d+)/g, '$1<span class="font-bold text-rose-600">$2</span>'); return `<p class="flex items-start gap-1.5 text-[12px] leading-snug text-slate-700"><span class="w-1 h-1 rounded-full bg-slate-400 mt-[6px] shrink-0" aria-hidden="true"></span><span class="min-w-0">${lab ? `<span class="font-semibold text-slate-900">${esc(lab)}</span> ` : ''}${v}</span></p>`; }).join('') : '<p class="text-xs text-slate-400">N/A</p>'}</div></section>`;
             body.innerHTML = `
                 <div class="text-sm">
                     <div class="lg:columns-2 lg:gap-x-3">
@@ -10007,6 +10019,177 @@ function renderAccessPage() {
 })();
 </script>
 
+<script id="kem-attfu-js">
+(function () {
+    // Follow-up for the PRESENT or ABSENT list of one service. Each call is a normal call record (same as the zones),
+    // and a small link per service remembers which call belongs to which person for that service.
+    var KEY = 'kem_att_followup_v1', DIRTY = 'kem_att_followup_dirty_v1';
+    var map = {}, dirty = {}, busy = false, cur = null;
+    try { map = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
+    try { dirty = JSON.parse(localStorage.getItem(DIRTY) || '{}') || {}; } catch (e) {}
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(map)); localStorage.setItem(DIRTY, JSON.stringify(dirty)); } catch (e) {} }
+    function esc(s) { return escapeHtml(String(s == null ? '' : s)); }
+    function mergeMaps(a, b) { var o = Object.assign({}, a); Object.keys(b || {}).forEach(function (k) { if (!o[k] || String(b[k].at) > String(o[k].at)) o[k] = b[k]; }); return o; }
+    async function push(sid) {
+        var c = await ledgerClient(); if (!c) throw new Error('offline');
+        var rid = 'attfu_' + sid;
+        var r = await c.from('church_growth').select('*').eq('id', rid).maybeSingle();
+        if (r.error) throw r.error;
+        var merged = mergeMaps((r.data && r.data.data && r.data.data.links) || {}, map[sid] || {});
+        map[sid] = merged;
+        var w = await c.from('church_growth').upsert({ id: rid, data: { id: rid, links: merged }, updated_at: new Date().toISOString() });
+        if (w.error) throw w.error;
+    }
+    async function pull() {
+        var c = await ledgerClient(); if (!c) return false;
+        var r = await c.from('church_growth').select('*').like('id', 'attfu_%');
+        if (r.error) throw r.error;
+        var ch = false;
+        (r.data || []).forEach(function (row) {
+            var d = row.data; if (!d || !d.links) return;
+            var sid = String(row.id).slice(6);
+            var m = mergeMaps(map[sid] || {}, d.links);
+            if (JSON.stringify(m) !== JSON.stringify(map[sid] || {})) { map[sid] = m; ch = true; }
+        });
+        return ch;
+    }
+    async function tick() {
+        if (busy || !(isAdmin || accessUser) || navigator.onLine === false) return;
+        busy = true;
+        try {
+            for (var sid of Object.keys(dirty)) { await push(sid); delete dirty[sid]; save(); }
+            if (await pull()) { save(); refreshAll(); }
+        } catch (e) {}
+        busy = false;
+    }
+    function touch(sid) { dirty[sid] = 1; save(); setTimeout(tick, 50); }
+    function refreshAll() {
+        try { render(); } catch (e) {}
+        try { var r = document.getElementById('att-fu-report'), v = window.__attView; if (r && v) r.innerHTML = reportInner(v.service.id, v.present, v.absent); } catch (e) {}
+    }
+    window.addEventListener('online', tick);
+    setInterval(tick, 20000); setTimeout(tick, 4000);
+
+    function callOf(sid, mid) {
+        var l = (map[String(sid)] || {})[String(mid)]; if (!l) return null;
+        return (calls || []).find(function (c) { return String(c.id) === String(l.call); }) || null;
+    }
+    function statusOf(sid, mid) { var c = callOf(sid, mid); if (!c) return 'none'; return c.outcome === 'Called' ? 'reached' : c.outcome === 'Unreachable' ? 'unreach' : 'pending'; }
+    function statusText(k) { return { none: 'Not called', pending: 'Call placed', reached: 'Reached', unreach: 'Unreachable' }[k]; }
+    function badge(k) {
+        var cls = { none: 'text-slate-400', pending: 'text-slate-500', reached: 'text-emerald-600', unreach: 'text-rose-600' }[k];
+        return '<span class="text-[10px] font-black ' + cls + '">' + statusText(k) + '</span>';
+    }
+    function tally(sid, arr) {
+        var t = { total: arr.length, called: 0, reached: 0, unreach: 0, pending: 0, not: 0 };
+        arr.forEach(function (m) { var k = statusOf(sid, m.id); if (k !== 'none') t.called++; if (k === 'reached') t.reached++; else if (k === 'unreach') t.unreach++; else if (k === 'pending') t.pending++; });
+        t.not = t.total - t.called; return t;
+    }
+    function reportInner(sid, present, absent) {
+        var line = function (name, color, t) {
+            return '<p class="text-[11px] font-bold ' + color + '">' + name + ': called ' + t.called + ' of ' + t.total + ' &bull; reached ' + t.reached + ' &bull; unreachable ' + t.unreach + (t.pending ? ' &bull; waiting for result ' + t.pending : '') + ' &bull; not called ' + t.not + '</p>';
+        };
+        return '<div class="rounded-xl border border-slate-200 bg-white p-2.5 space-y-1"><p class="text-[10px] font-black uppercase tracking-wider text-slate-500">Follow-up report</p>' +
+            line('Present', 'text-emerald-800', tally(sid, present)) + line('Absent', 'text-rose-800', tally(sid, absent)) + '</div>';
+    }
+    window.attFuReportHTML = reportInner;
+
+    // ---------- Tap Present or Absent: choose PDF or follow-up ----------
+    window.attGroupOptions = function (which) {
+        var v = window.__attView; if (!v) return;
+        var arr = which === 'present' ? v.present : v.absent;
+        var old = document.getElementById('att-opt'); if (old) old.remove();
+        var w = document.createElement('div');
+        w.id = 'att-opt'; w.className = 'fixed inset-0 bg-slate-900/50 flex items-center justify-center p-4'; w.style.zIndex = '99999';
+        w.onclick = function (e) { if (e.target === w) w.remove(); };
+        w.innerHTML = '<div class="bg-white rounded-2xl shadow-xl p-5 w-full max-w-xs space-y-3 text-center">' +
+            '<p class="text-xs font-bold uppercase tracking-wider text-slate-500">' + esc(v.service.day_of_week || 'Service') + ' &bull; ' + esc(formatReportDate(v.service.service_date)) + '</p>' +
+            '<p class="text-lg font-black text-slate-900">' + (which === 'present' ? 'Present' : 'Absent') + ' (' + arr.length + ')</p>' +
+            '<button type="button" onclick="attGroupPdf(\'' + which + '\')" class="w-full bg-slate-900 text-white text-xs font-bold py-2.5 rounded-xl">Download PDF</button>' +
+            '<button type="button" onclick="attFuOpen(\'' + which + '\')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 rounded-xl">Make follow-up</button>' +
+            '<button type="button" onclick="document.getElementById(\'att-opt\').remove()" class="w-full text-xs font-bold text-slate-500 py-1.5">Close</button></div>';
+        document.body.appendChild(w);
+        try { document.getElementById('toast-banner').style.zIndex = '100001'; } catch (e) {}
+    };
+
+    window.attGroupPdf = async function (which) {
+        var v = window.__attView; if (!v) return;
+        var s = v.service, arr = which === 'present' ? v.present : v.absent, title = which === 'present' ? 'Present' : 'Absent';
+        var label = (s.day_of_week || 'Service') + ' ' + s.service_date;
+        var rows = arr.map(function (m, i) { return [String(i + 1), m.name, m.phone || '', statusText(statusOf(s.id, m.id))]; });
+        try {
+            showToast('Preparing PDF...');
+            await loadLib('jspdf'); await loadLib('autotable');
+            var doc = new window.jspdf.jsPDF({ unit: 'pt', format: 'a4' });
+            doc.setFont('helvetica', 'bold'); doc.setFontSize(15); doc.text('Kingdom Envoys Ministries - ' + title, 40, 42);
+            doc.setFontSize(11); doc.text(label, 40, 60);
+            doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.text(title + ': ' + arr.length, 40, 78);
+            doc.autoTable({ startY: 90, head: [['#', 'Name', 'Mobile Number', 'Follow-up']], body: rows.length ? rows : [['', 'Nobody', '', '']], theme: 'grid', styles: { fontSize: 9, cellPadding: 4 }, headStyles: { fillColor: which === 'present' ? [5, 150, 105] : [225, 29, 72] }, margin: { left: 40, right: 40 } });
+            doc.save('KEM-' + title + '-' + String(s.day_of_week || 'Service') + '-' + s.service_date + '.pdf');
+            var o = document.getElementById('att-opt'); if (o) o.remove();
+        } catch (err) { showToast((err && err.message) || 'Could not create the file.'); }
+    };
+
+    // ---------- Follow-up screen (same look and call buttons as the zone follow-up) ----------
+    window.attFuOpen = function (which) {
+        var v = window.__attView; if (!v) return;
+        cur = { sid: String(v.service.id), which: which, service: v.service, q: '' };
+        var o = document.getElementById('att-opt'); if (o) o.remove();
+        var old = document.getElementById('att-fu'); if (old) old.remove();
+        var w = document.createElement('div');
+        w.id = 'att-fu'; w.className = 'fixed inset-0 bg-slate-50 flex flex-col'; w.style.zIndex = '100000';
+        w.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#att-fu-list button')) setTimeout(render, 200); });
+        document.body.appendChild(w);
+        try { document.getElementById('toast-banner').style.zIndex = '100001'; } catch (e) {}
+        render();
+    };
+    window.attFuSearch = function (v) { if (cur) { cur.q = v; render(); } };
+    window.attFuClose = function () {
+        var w = document.getElementById('att-fu'); if (w) w.remove();
+        cur = null;
+        refreshAll();
+    };
+    window.attFuCall = function (mid) {
+        if (!cur) return true;
+        var ok = placeCall(mid);
+        if (ok === false) return false;
+        var l = getMemberCalls(mid), last = l[l.length - 1];
+        if (last) { var m = (map[cur.sid] = map[cur.sid] || {}); m[String(mid)] = { call: String(last.id), at: new Date().toISOString() }; touch(cur.sid); }
+        setTimeout(render, 300);
+        return ok;
+    };
+    function render() {
+        var w = document.getElementById('att-fu'); if (!w || !cur) return;
+        if (!w.dataset.built) {
+            w.dataset.built = '1';
+            w.innerHTML = '<div class="p-3 bg-white border-b border-slate-200 space-y-2">' +
+                '<div class="flex items-center justify-between gap-2"><button type="button" onclick="attFuClose()" class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600">&larr; Back</button><div class="min-w-0 text-right"><p id="att-fu-title" class="text-sm font-black text-slate-900 truncate"></p><p id="att-fu-sub" class="text-[11px] text-slate-500"></p></div></div>' +
+                '<div class="flex flex-col sm:flex-row sm:items-center gap-2 bg-indigo-50/60 border border-indigo-100 rounded-xl p-2.5"><label class="text-xs font-bold text-indigo-900 shrink-0">Calling as</label><input type="text" id="att-fu-caller" oninput="setCallerNameFromInput(this.value)" autocomplete="name" placeholder="Write your name before you call, e.g. Minister Joseph" class="w-full sm:max-w-sm px-3 py-2 text-xs font-semibold bg-white border border-indigo-200 rounded-xl"></div>' +
+                '<div class="flex items-center gap-2"><span id="att-fu-pill" class="shrink-0 px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-[11px] font-black text-emerald-800"></span><input type="search" id="att-fu-q" oninput="attFuSearch(this.value)" placeholder="Search name or phone..." class="min-w-0 flex-1 px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl"></div></div>' +
+                '<div id="att-fu-list" class="flex-1 overflow-y-auto p-3 space-y-2"></div>';
+            var ci = document.getElementById('att-fu-caller'); if (ci) ci.value = getCallerName();
+        }
+        var s = cur.service, all = attendanceLists(s)[cur.which], q = String(cur.q || '').trim().toLowerCase();
+        var t = tally(cur.sid, all);
+        var set = function (id, txt) { var e = document.getElementById(id); if (e) e.textContent = txt; };
+        set('att-fu-title', (cur.which === 'present' ? 'Present' : 'Absent') + ' follow-up (' + all.length + ')');
+        set('att-fu-sub', (s.day_of_week || 'Service') + ' \u2022 ' + formatReportDate(s.service_date));
+        set('att-fu-pill', 'Called ' + t.called + '/' + t.total);
+        var list = all.filter(function (m) { return !q || String(m.name || '').toLowerCase().indexOf(q) >= 0 || String(m.phone || '').toLowerCase().indexOf(q) >= 0; });
+        var box = document.getElementById('att-fu-list'); if (!box) return;
+        box.innerHTML = list.length ? list.map(function (m, i) {
+            var id = String(m.id).replace(/[^0-9A-Za-z_-]/g, '');
+            return '<div class="bg-white border border-slate-200 rounded-2xl p-3 shadow-sm space-y-2">' +
+                '<div class="flex items-start justify-between gap-2"><div class="min-w-0"><h4 class="text-sm font-black text-slate-900 truncate">' + (i + 1) + '. ' + esc(m.name) + '</h4>' +
+                '<p class="text-xs font-semibold text-slate-700">' + esc(m.phone || 'No number') + '</p><p class="text-[11px] text-slate-500 truncate">' + esc(m.location || 'Location not set') + '</p></div>' +
+                '<div class="shrink-0 text-right space-y-1"><div>' + badge(statusOf(cur.sid, m.id)) + '</div>' +
+                '<a href="tel:' + esc(m.phone) + '" onclick="return attFuCall(\'' + id + '\')" class="inline-flex items-center gap-1.5 px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-sm">Call</a></div></div>' +
+                getCallInfoHTML(m.id) + '</div>';
+        }).join('') : '<p class="text-center py-10 text-slate-400 text-xs">Nobody here.</p>';
+    }
+})();
+</script>
+
 <script id="kem-special-js">
 (function () {
     var KEY = 'kem_special_services_v1', DIRTY = 'kem_special_dirty_v1';
@@ -10020,7 +10203,26 @@ function renderAccessPage() {
     function isOn(sv, mid) { var e = sv && sv.present && sv.present[String(mid)]; return !!e && !e.off; }
     function count(sv) { return Object.keys(sv.present || {}).filter(function (k) { return !sv.present[k].off; }).length; }
     function zb(m) { try { return getZoneBadgeHTML(m.computedZone || computeMemberHealth(m).zone); } catch (e) { return ''; } }
+    function cats() { return isRegistrationUser() ? regAllowedCats() : (isAdmin ? ['MEMBER', 'FIRST_TIMER', 'NEW_CONVERT'] : []); }
+    var CAT_BTN = { MEMBER: ['+ Member', '#7b1e3a', '#fff', '#7b1e3a'], FIRST_TIMER: ['+ First timer', '#1e3a8a', '#fff', '#1e3a8a'], NEW_CONVERT: ['+ New convert', '#fbf3d9', '#a67c00', '#c9a227'] };
+    var CAT_WORD = { MEMBER: 'a member', FIRST_TIMER: 'a first timer', NEW_CONVERT: 'a new convert' };
     function canMark() { return !!isAdmin || isRegistrationUser(); }
+    var TYPES = [['wed', 'Wednesday Service'], ['sun', 'Sunday Service'], ['kesha', 'Kesha'], ['eel', 'EEL Service'], ['main', 'Main Service'], ['conf', 'Conferences']];
+    function normName(n) { return String(n || '').toLowerCase().replace(/service/g, '').replace(/[^a-z]/g, '').replace(/s$/, ''); }
+    function typeLabel(k) { var t = TYPES.find(function (x) { return x[0] === k; }); return t ? t[1] : ''; }
+    function findFor(date, k) { var want = normName(typeLabel(k)); return active().find(function (x) { return x.date === date && normName(x.name) === want; }) || null; }
+    function virtualFor(date, k) { return { id: 'sp' + date + '-' + k, name: typeLabel(k), date: date, present: {}, virtual: true }; }
+    function resolve(p) { var s = st[p]; if (!s || !s.date || !s.type) return null; return findFor(s.date, s.type) || virtualFor(s.date, s.type); }
+    // The record is only created when the registration person actually marks or adds someone, so browsing the dropdown leaves nothing behind
+    function ensure(p) {
+        var s = st[p]; if (!s) return null;
+        var sv = byId(s.sel); if (sv && !sv.deleted) return sv;
+        if (p !== 'spr') return null;
+        var v = resolve(p); if (!v) return null;
+        if (!v.virtual) return v;
+        var ex = byId(v.id); if (ex && ex.deleted) v.id += '-' + Date.now().toString(36).slice(-4);
+        delete v.virtual; list.push(v); s.sel = v.id; touch(v.id); return v;
+    }
     function defSel() { var t = todayStr(), a = active(); return ((a.find(function (x) { return x.date === t; }) || a[0]) || {}).id || ''; }
     function merge(a, b) {
         var o = Object.assign({}, a, { name: b.name || a.name, date: b.date || a.date, deleted: !!(a.deleted || b.deleted) }), p = {};
@@ -10078,21 +10280,26 @@ function renderAccessPage() {
     function render(p) {
         var box = document.getElementById(p + '-box'); if (!box) return;
         var s = st[p] = st[p] || { sel: '', q: '' }, a = active();
-        if (!a.find(function (x) { return x.id === s.sel; })) s.sel = defSel();
+        if (p === 'spr') { if (!s.date) s.date = todayStr(); if (s.type == null) s.type = ''; var rv = resolve(p); s.sel = (rv && !rv.virtual) ? rv.id : ''; }
+        else if (!a.find(function (x) { return x.id === s.sel; })) s.sel = defSel();
         if (!box.dataset.built) {
             box.dataset.built = '1';
             box.innerHTML = '<div class="space-y-2">' +
-                '<select id="' + p + '-sel" onchange="spPick(\'' + p + '\',this.value)" class="w-full px-3 py-2.5 text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl"></select>' +
+                (p === 'spr' ? '<div class="grid grid-cols-2 gap-2"><input id="spr-date" type="date" onchange="spPickDate(\'spr\',this.value)" class="w-full px-3 py-2.5 text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl"><select id="spr-type" onchange="spPickType(\'spr\',this.value)" class="w-full px-3 py-2.5 text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl"><option value="">Select service type</option>' + TYPES.map(function (t) { return '<option value="' + t[0] + '">' + esc(t[1]) + '</option>'; }).join('') + '</select></div>' : '<select id="' + p + '-sel" onchange="spPick(\'' + p + '\',this.value)" class="w-full px-3 py-2.5 text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl"></select>') +
+                '<div id="' + p + '-btns" class="flex gap-2"></div>' +
                 '<input id="' + p + '-q" type="search" autocomplete="off" oninput="spQ(\'' + p + '\',this.value)" placeholder="Type a name..." class="w-full px-3 py-2.5 text-sm font-semibold bg-slate-50 border border-slate-300 rounded-xl">' +
                 '<p id="' + p + '-cnt" class="text-[11px] font-bold text-slate-600"></p>' +
                 '<div id="' + p + '-res" class="space-y-1"></div>' +
                 '<div id="' + p + '-list" class="space-y-1 pt-1"></div></div>';
         }
+        if (p === 'spr') { var di = document.getElementById('spr-date'), ti = document.getElementById('spr-type'); if (di && document.activeElement !== di) di.value = s.date; if (ti) { ti.value = s.type; ti.disabled = !s.date; } }
         var sel = document.getElementById(p + '-sel'), opts = a.map(function (x) { return '<option value="' + esc(x.id) + '">' + esc(x.name) + ' \u2022 ' + esc(x.date) + '</option>'; }).join('') || '<option value="">No special service yet</option>';
-        if (sel.dataset.o !== opts) { sel.innerHTML = opts; sel.dataset.o = opts; }
-        sel.value = s.sel;
-        var sv = byId(s.sel), cnt = document.getElementById(p + '-cnt'), res = document.getElementById(p + '-res'), lst = document.getElementById(p + '-list');
-        if (!sv) { cnt.textContent = ''; res.innerHTML = '<p class="text-xs text-slate-400">' + (isAdmin ? 'Add a special service above.' : 'No special service yet. Ask the admin to add one.') + '</p>'; lst.innerHTML = ''; return; }
+        if (sel && sel.dataset.o !== opts) { sel.innerHTML = opts; sel.dataset.o = opts; }
+        if (sel) sel.value = s.sel;
+        var bt = document.getElementById(p + '-btns');
+        if (bt) bt.innerHTML = ((p === 'spr' ? !!(s.date && s.type) : a.length) && canMark()) ? cats().map(function (c) { var d = CAT_BTN[c]; return d ? '<button type="button" onclick="spAdd(\'' + p + '\',\'' + c + '\')" style="flex:1 1 0;min-width:0;border-radius:12px;padding:10px 6px;font-size:12px;font-weight:800;border:2px solid ' + d[3] + ';background:' + d[1] + ';color:' + d[2] + '">' + d[0] + '</button>' : ''; }).join('') : '';
+        var sv = (p === 'spr' ? resolve(p) : byId(s.sel)), cnt = document.getElementById(p + '-cnt'), res = document.getElementById(p + '-res'), lst = document.getElementById(p + '-list');
+        if (!sv) { cnt.textContent = ''; res.innerHTML = '<p class="text-xs text-slate-400">' + (p === 'spr' ? 'Pick the date, then the type of service.' : (isAdmin ? 'Add a special service above.' : 'No special service yet. Ask the admin to add one.')) + '</p>'; lst.innerHTML = ''; return; }
         cnt.textContent = count(sv) + ' present at ' + sv.name + ' (' + sv.date + ')';
         var raw = String(s.q || '').trim().toLowerCase(), ok = canMark();
         if (raw.length < 3) { res.innerHTML = '<p class="text-xs text-slate-400">' + (ok ? 'Start typing a name...' : '') + '</p>'; }
@@ -10102,8 +10309,8 @@ function renderAccessPage() {
                 var m = members[i], nm = String(m.name || '').toLowerCase();
                 if (words.every(function (w) { return nm.indexOf(w) >= 0; }) || (digits.length >= 4 && String(m.phone || '').replace(/\D/g, '').indexOf(digits) >= 0)) found.push(m);
             }
-            var cat = isRegistrationUser() ? regAddCategory() : (isAdmin ? 'FIRST_TIMER' : '');
-            var addBtn = (cat && ok) ? '<button type="button" onclick="spAdd(\'' + p + '\')" class="w-full text-white text-xs font-bold px-4 py-2.5 rounded-lg" style="background:#1e3a8a">Name not here? Add &ldquo;' + esc(String(s.q).trim()) + '&rdquo; as a first timer</button>' : '';
+            var cs = cats(), cat = cs.indexOf('FIRST_TIMER') >= 0 ? 'FIRST_TIMER' : (cs[0] || '');
+            var addBtn = (cat && ok) ? '<button type="button" onclick="spAdd(\'' + p + '\',\'' + cat + '\')" class="w-full text-white text-xs font-bold px-4 py-2.5 rounded-lg" style="background:#1e3a8a">Name not here? Add &ldquo;' + esc(String(s.q).trim()) + '&rdquo; as ' + CAT_WORD[cat] + '</button>' : '';
             res.innerHTML = found.map(function (m) {
                 var on = isOn(sv, m.id);
                 return '<label class="flex items-center justify-between gap-3 rounded-lg px-3 py-2 cursor-pointer" style="border:1px solid ' + (on ? '#1e3a8a' : '#e2e8f0') + ';background:' + (on ? '#eef3fb' : '#fff') + '"><span class="min-w-0"><span class="block truncate text-sm font-extrabold text-slate-900">' + esc(m.name) + '</span><span class="block truncate text-[11px] text-slate-500">' + esc(m.phone || 'No phone listed') + (m.location ? ' \u2022 ' + esc(m.location) : '') + '</span></span><input type="checkbox" ' + (on ? 'checked ' : '') + (ok ? '' : 'disabled ') + 'onchange="spToggle(\'' + p + '\',\'' + esc(String(m.id)) + '\',this.checked)" class="h-5 w-5 shrink-0 rounded border-slate-300"></label>';
@@ -10121,18 +10328,20 @@ function renderAccessPage() {
     window.spRender = function (p) { if (p === 'spa' && activeTab !== 'specialservices') return; render(p); };
     window.spPick = function (p, v) { st[p].sel = v; render(p); };
     window.spQ = function (p, v) { st[p].q = v; render(p); };
+    window.spPickDate = function (p, v) { st[p].date = v || ''; st[p].q = ''; var q = document.getElementById(p + '-q'); if (q) q.value = ''; render(p); };
+    window.spPickType = function (p, v) { st[p].type = v || ''; st[p].q = ''; var q = document.getElementById(p + '-q'); if (q) q.value = ''; render(p); };
     window.spToggle = function (p, mid, on) {
-        if (!canMark()) return; var sv = byId(st[p].sel); if (!sv) return;
+        if (!canMark()) return; var sv = ensure(p); if (!sv) return;
         sv.present = sv.present || {};
         var by = ''; try { by = getAttendanceAdminName(); } catch (e) {}
         sv.present[String(mid)] = { by: by, at: new Date().toISOString(), off: !on };
         touch(sv.id); render(p); spUpdateCard();
     };
-    window.spAdd = function (p) {
-        var sv = byId(st[p].sel); if (!sv) return;
-        var cat = isRegistrationUser() ? regAddCategory() : 'FIRST_TIMER';
-        if (!cat) { showToast('You are not allowed to register new people.'); return; }
-        window.spPendingId = sv.id;
+    window.spAdd = function (p, cat) {
+        var sv = (p === 'spr') ? resolve(p) : byId(st[p].sel); if (!sv) return;
+        var cs = cats(); cat = cat || (cs.indexOf('FIRST_TIMER') >= 0 ? 'FIRST_TIMER' : cs[0]);
+        if (!cat || cs.indexOf(cat) < 0) { showToast('You are not allowed to register new people.'); return; }
+        sv = ensure(p) || sv; window.spPendingId = sv.id;
         var nm = String(st[p].q || '').trim().replace(/\s+/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
         openAddMemberModal(cat, nm, '');
     };
@@ -10160,7 +10369,7 @@ function renderAccessPage() {
             card.innerHTML = '<h2 class="text-sm font-black" style="color:var(--mar)">Special services</h2><p class="text-[11px] font-semibold text-slate-500">Men\'s service, EEL, Keshas, conferences. This does not change health zones.</p><div id="spr-box"></div>';
             body.appendChild(card);
         }
-        card.style.display = (regAttOn() && active().length) ? '' : 'none';
+        card.style.display = (regAttOn() || regAllowedCats().length) ? '' : 'none';
         render('spr');
     };
     var d = document.getElementById('sp-date'); if (d) d.value = todayStr();
